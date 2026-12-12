@@ -204,4 +204,15 @@ emulator and fail without it.
 - Voice clips were made once with Gemini TTS and committed in `web/static/audio/`; the running app
   calls no voice service to play them.
 
-No licence has been chosen yet, so all rights are reserved until one is added.
+## Licence
+
+Ek Kadam is **source-available, not open source**, under the [PolyForm Strict License 1.0.0](LICENSE).
+
+- You may read the code and run it for noncommercial purposes: evaluation (for example by hackathon judges),
+  personal study and testing, teaching, and use by schools, charities and research bodies.
+- You may **not** copy it into another project, change it, publish or redistribute it (modified or not), or use
+  it commercially, without the author's written permission.
+- Third-party parts keep their own licences: the fonts are under the SIL Open Font License, and the
+  dependencies under theirs.
+
+To ask for permission, open an issue on this repository.
