@@ -84,6 +84,8 @@ FIXED_HI = [
 FIXED_R4 = [
     "Got it. I saved your answer.",
     "ठीक है। आपका जवाब सेव हो गया।",
+    "Two pictures are left. Which one fits?",
+    "अब दो तस्वीरें बची हैं। कौन-सी ठीक बैठती है?",
 ]
 
 
@@ -165,6 +167,9 @@ def lines() -> list[tuple[str, str]]:
             example = card["scaffolding_ladder"]["rung_2_similar_example"]
             if example:
                 wanted.append(("app", example))
+            stem = card["scaffolding_ladder"].get("rung_3_cloze_stem")
+            if stem:   # as the app and speak.py read it: the blank is a pause
+                wanted.append(("app", stem.replace("___", "...")))
     tour = json.loads((WEB / "static" / "tour.json").read_text(encoding="utf-8"))
     wanted += [("narrator", tour["intro"]), ("narrator", tour["outro"])]
     wanted += [("child", text) for text in tour["extra_child_lines"]]

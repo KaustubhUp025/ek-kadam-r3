@@ -96,6 +96,23 @@ describe("VadListener (port of vad.js)", () => {
     expect(calls.slice(1)).toEqual([[100, false], [200, false]]);
   });
 
+  it("reset() never lets the old recorder's late chunk into the new segment", async () => {
+    let made = 0;
+    class LateRecorder {
+      state = "inactive";
+      ondataavailable: ((event: { data: Blob }) => void) | null = null;
+      id = ++made;
+      start() { this.state = "recording"; setTimeout(() => this.ondataavailable?.({ data: new Blob([`first${this.id}`]) }), 250); }
+      // A real MediaRecorder hands over its last chunk after stop() has returned.
+      stop() { this.state = "inactive"; setTimeout(() => this.ondataavailable?.({ data: new Blob([`tail${this.id}`]) }), 0); }
+    }
+    const { listener } = await started(false, { MediaRecorder: LateRecorder });
+    vi.advanceTimersByTime(250);
+    listener.reset();
+    vi.advanceTimersByTime(250);
+    expect(await listener.blob()!.text()).toBe("first2");
+  });
+
   it("stop() ends the timer and releases the microphone", async () => {
     const { mic, listener, calls } = await started();
     listener.stop();

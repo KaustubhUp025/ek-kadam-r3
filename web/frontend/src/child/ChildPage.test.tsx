@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Shell } from "../App";
 import { ShellProvider } from "../shell/ShellContext";
 import type { Card } from "../lib/storage";
-import { clueLine, markQuestion } from "./ChildPage";
+import { clueLine, markQuestion, picturesAreTheClue } from "./ChildPage";
 import { en } from "../i18n/en";
 
 /** Fixed interface copy (never card-derived), split at its {params}. */
@@ -254,6 +254,16 @@ describe("registers and Wispr gating (S2.2)", () => {
 });
 
 describe("helpers", () => {
+  it("the narrowed pictures are the third clue only when the card has no sentence to finish", () => {
+    const ladder = { rung_1_highlights: [], rung_2_similar_example: "An example.", rung_3_narrow_choices: ["a", "b"] };
+    const bare = { scaffolding_ladder: ladder, tap_choices: [{ label: "a" }, { label: "b" }] } as unknown as Parameters<typeof picturesAreTheClue>[0];
+    const stem = { ...bare, scaffolding_ladder: { ...ladder, rung_3_cloze_stem: "It is ___." } } as unknown as typeof bare;
+    expect(picturesAreTheClue(bare, 3, true)).toBe(true);
+    expect(picturesAreTheClue(bare, 2, true)).toBe(false);
+    expect(picturesAreTheClue(bare, 3, false)).toBe(false);   // pictures off: the example stays
+    expect(picturesAreTheClue(stem, 3, true)).toBe(false);
+    expect(picturesAreTheClue({ ...bare, tap_choices: [] }, 3, true)).toBe(false);   // no pictures to point at
+  });
   it("markQuestion marks whole words only", () => {
     expect(markQuestion("Why do green plants need sunlight?", ["need", "sun"]).filter((p) => p.mark).map((p) => p.text)).toEqual(["need"]);
   });

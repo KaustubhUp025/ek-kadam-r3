@@ -15,10 +15,11 @@ const FEEL = [
   "need to stop", "have to stop", "can't do this", "cant do this", "can't think", "cant think", "can't focus",
   "cant focus", "need a break", "want a break", "want to cry", "going to cry", "want to leave", "want to go home",
   "go home", "want my mom", "want my mum", "want my mama", "want my dad", "need the toilet", "need the bathroom",
-  "need to pee", "need to use the toilet", "need water", "don't want to", "dont want to", "do not want to", "give up",
+  "need to pee", "need to use the toilet", "need water", "want water", "want some water", "don't want to", "dont want to", "do not want to", "give up",
   "gave up", "hate this", "hate everything", "hate myself", "shutting down", "too tired", "too angry",
 ];
 const ALONE = [
+  "toilet", "washroom", "bathroom", "टॉयलेट जाना", "बाथरूम जाना", "toilet jana", "washroom jana", "susu",
   "too loud", "too bright", "too noisy", "too much noise", "too many words", "brain is full", "leave me alone",
   "meltdown", "panic attack", "it hurts", "hurts me", "hurting my", "hurts my", "smells bad", "bad smell",
   "too hot in here", "too cold in here", "go away", "stop talking", "shut up", "not listening", "already told you",

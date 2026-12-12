@@ -18,6 +18,7 @@ export interface Card {
     rung_1_highlights: string[];
     rung_2_similar_example: string;
     rung_3_narrow_choices: string[];
+    rung_3_cloze_stem?: string;
   };
   /** "open_expressive": any complete, on-topic sentence is the answer. Missing means "rubric". */
   card_mode?: "rubric" | "open_expressive";

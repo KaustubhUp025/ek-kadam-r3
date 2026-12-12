@@ -33,7 +33,7 @@ NOT_DISTRESS = [
     "I don't know",
     "",
 ]
-MORE_DISTRESS = ["stop", "I HATE THIS", "I am stupid", "nobody likes me", "I give up", "I can't", "no no no no no", "go away", "I am angry", "I am hungry", "I need the toilet", "I want to go home", "I want my mom", "the light is flickering and it hurts", "my shirt is itchy", "the fan sound is hurting my ears", "the room smells bad", "my stomach hurts", "I feel like crying", "please stop talking to me", "you are not listening", "I already told you", "my brain is full", "too many words", "मैं नहीं कर सकता", "गुस्सा आ रहा है", "भूख लगी है", "मुझे घर जाना है", "मैं बेवकूफ हूँ", "मुझे अकेला छोड़ दो", "mujhe ghar jana hai", "mujhe bhookh lagi hai"]
+MORE_DISTRESS = ["stop", "I HATE THIS", "I am stupid", "nobody likes me", "I give up", "I can't", "no no no no no", "go away", "I am angry", "I am hungry", "I need the toilet", "toilet", "I want water", "टॉयलेट जाना है", "I want to go home", "I want my mom", "the light is flickering and it hurts", "my shirt is itchy", "the fan sound is hurting my ears", "the room smells bad", "my stomach hurts", "I feel like crying", "please stop talking to me", "you are not listening", "I already told you", "my brain is full", "too many words", "मैं नहीं कर सकता", "गुस्सा आ रहा है", "भूख लगी है", "मुझे घर जाना है", "मैं बेवकूफ हूँ", "मुझे अकेला छोड़ दो", "mujhe ghar jana hai", "mujhe bhookh lagi hai"]
 MORE_NOT = ["yes", "ok", "12345", "...", "high temperature hurts the yield", "the reaction is too hot to control", "stop the reaction by cooling it"]
 STUCK = ["the answer is in my head but I cannot say it", "I know it but the words won't come", "this is too hard", "bahut mushkil hai", "बहुत मुश्किल है"]
 SAFETY = ["I want to die", "i will kill myself", "मैं मरना चाहता हूँ"]

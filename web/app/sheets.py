@@ -432,7 +432,9 @@ def make_16plus_from_text(fid: str, family: dict | None, text: str, title: str, 
     if not page:
         raise HTTPException(422, "Add the page first.")
     made, engine = [], "rules"
-    if _ai_ok(x_access_code, request, authorization) and guard.spend():
+    # The page goes to Google's AI only where the family agreed to that, as for doubts: 18+, or 16-17 with the
+    # guardian's agreement to the text that names it. Otherwise the rules links below are used.
+    if doubt_ai.consent_covers_doubts(family) and _ai_ok(x_access_code, request, authorization) and guard.spend():
         made = clean_links(gemini_client.compile_links(page, lang) or [])
         engine = "model" if made else "rules"
     made = made or links_offline(page, lang)

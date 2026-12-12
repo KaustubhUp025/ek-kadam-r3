@@ -9,7 +9,7 @@ from fastapi import FastAPI, File, Form, Header, HTTPException, Request, UploadF
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from . import (accounts, brain_client, cards, doubt_ai, engine, explain, gemini_client, guard, ingest, link_ai, merger,
                pii, sheets, speak, store)
@@ -242,6 +242,29 @@ def check_card(body: CheckCard, request: Request):
     return {"warnings": cards.leak_warnings(body.card.model_dump())}
 
 
+class RefreshHints(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: str = Field(min_length=3, max_length=500)
+    subject: str = Field("Homework", max_length=60)
+
+
+@app.post("/api/cards/refresh")
+def refresh_hints(body: RefreshHints, request: Request, x_access_code: str | None = Header(None),
+                  authorization: str | None = Header(None)):
+    """G1: a parent edited a question, so its hints are stale. Make the hints for that one question
+    again (model if allowed, else rules). Nothing is saved or created: the parent still approves."""
+    _limit(request)
+    question = pii.redact(body.question.strip())[0]
+    made = None
+    if _ai_ok(x_access_code, request, authorization) and guard.spend():
+        reply = _vision().compile_cards(text=question) or {}
+        made = (cards.clean_cards(reply.get("cards", [])[:1]) or [None])[0]
+    engine = "model" if made else "rules"
+    card = made or cards.clean_cards([cards.blank_card(1, question)])[0]
+    card["question_literal"] = body.question.strip()
+    return {"card": card, "engine": engine, "warnings": cards.leak_warnings(card)}
+
+
 @app.post("/api/compile/text")
 def compile_text(body: CompileText, request: Request, x_access_code: str | None = Header(None),
                  authorization: str | None = Header(None)):
@@ -315,6 +338,10 @@ async def compile_16plus_file(request: Request, file: UploadFile = File(...),
     pasted page is (no under-16 cards, no stored under-16 sheet)."""
     _limit(request)
     fid, family = sheets._family_16plus(authorization)
+    # The page goes to Google's AI only where the family agreed to that (as for doubts and pasted pages).
+    if not doubt_ai.consent_covers_doubts(family):
+        raise HTTPException(403, "Reading a photo or PDF uses Google's AI, which the family has not agreed to. "
+                                 "Paste the page as text instead.")
     if not _ai_ok(x_access_code, request, authorization):
         raise HTTPException(503, "Photo reading needs the AI service, which is not set up "
                                  "here. Paste the page as text instead.")

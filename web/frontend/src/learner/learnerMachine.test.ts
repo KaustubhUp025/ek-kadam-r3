@@ -124,9 +124,11 @@ describe("learnerMachine: clue ladder (giveClue, turn.js:389-398)", () => {
     }
     expect(rungs).toEqual([1, 2, 3, 3]);
     expect(currentEntry(s)!.helps).toBe(4);
-    expect(s.notice).toEqual({ key: "child.clue" });
+    // G4: the 4th ask never replays clue 3; it opens the still bar of choices instead.
+    expect(s.offRamp).toBe(true);
+    expect(s.notice).toEqual({ key: "r5.child.offRamp" });
     expect(spoken.map((e) => e.type === "speak" && e.what)).toEqual([
-      { kind: "hint", rung: 1 }, { kind: "hint", rung: 2 }, { kind: "hint", rung: 3 }, { kind: "hint", rung: 3 }]);
+      { kind: "hint", rung: 1 }, { kind: "hint", rung: 2 }, { kind: "hint", rung: 3 }, { kind: "key", key: "r5.child.offRamp" }]);
     expect(spoken.every((e) => e.type === "speak" && e.reply)).toBe(true);
   });
 
@@ -683,5 +685,13 @@ describe("learnerMachine: turn ending (S-A, 10 Dec: early close on a finished an
     expect(armed.earlyClose).not.toBeNull();
     expect(replay(armed, { type: "BREAK" }).state.earlyClose).toBeNull();
     expect(replay(armed, { type: "NEXT" }).state.earlyClose).toBeNull();
+  });
+});
+
+describe("focus after an answer is captured", () => {
+  it("asks for focus on Next question, so a keyboard learner is not dropped onto the page", () => {
+    const s = load();
+    const { effects } = replay(s, { type: "TAP", label: "To make food" });
+    expect(effects).toContainEqual({ type: "focus", target: "next" });
   });
 });

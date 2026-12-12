@@ -178,7 +178,7 @@ export type Effect =
   /** Dispatch `event` after `ms`. */
   | { type: "later"; ms: number; event: LearnerEvent }
   | { type: "navigate"; to: "/" | "/sheet" }
-  | { type: "focus"; target: "resume" | "start" };
+  | { type: "focus"; target: "resume" | "start" | "next" };
 
 export type LearnerEvent =
   | { type: "LOAD"; questions: QuestionInfo[]; saved: unknown; config: LearnerConfig }
@@ -202,6 +202,7 @@ export type LearnerEvent =
   | { type: "CHECK_RESULT"; seq: number; turnId: number; final: boolean; reason: CheckReason; result: TurnResponse }
   | { type: "CHECK_FAILED"; seq: number; turnId: number; reason: CheckReason; tooMany: boolean }
   | { type: "CLUE" }
+  | { type: "OFFRAMP_CLOSE" }
   | { type: "TAP"; label: string }
   | { type: "KEEP" }
   | { type: "AGAIN" }
@@ -263,6 +264,8 @@ export interface LearnerState {
   notice: Notice | null;
   micUnavailable: boolean;
   onBreak: boolean;
+  /** G4: help was asked again after clue 3. Shows a calm, still bar of choices; nothing moves on its own. */
+  offRamp: boolean;
   /** The open break came from self-harm words (under 16). Not saved anywhere. */
   breakSafety?: boolean;
   nudge: boolean;
@@ -286,7 +289,7 @@ export function initialLearnerState(config: LearnerConfig = defaultConfig): Lear
     countedThisPause: false, pauseSeq: 0, checkPauseSeq: 0, earlyClose: null, heldProbe: null, graceUsed: false,
     previousAnswer: "", sendingFor: -1, gapNow: 0, spokeYet: false, lastResult: null, lastVerdict: null,
     typed: false, captured: false, waiting: false, anchor: false, keep: false, without: false, choices: "none",
-    heard: "", notice: null, micUnavailable: false, onBreak: false, nudge: false, finished: false, blocked: false,
+    heard: "", notice: null, micUnavailable: false, onBreak: false, offRamp: false, nudge: false, finished: false, blocked: false,
     effects: [],
   };
 }
@@ -457,6 +460,8 @@ function capture(s: Draft, answer: string | undefined, how: HowAnswered, result:
   fx(s, { type: "saveOnline" });
   s.captured = true;
   s.anchor = false;
+  // The button the learner just pressed is gone: keyboard and switch users land on "Next question", not on the page.
+  fx(s, { type: "focus", target: "next" });
   // "Captured", never "correct" (S-A): a calm line soon after the microphone closes; Mute wins.
   speak(s, { kind: "key", key: "child.capturedSpoken" }, true, CONFIRM_DELAY_MS);
   s.notice = null;
@@ -466,6 +471,14 @@ function capture(s: Draft, answer: string | undefined, how: HowAnswered, result:
 function giveClue(s: Draft) {
   const e = entryOf(s);
   e.helps += 1;
+  if (e.rung >= 3) {
+    // G4: clue 3 is the last clue. Asking again never replays it: the child is offered choices and picks.
+    s.offRamp = true;
+    s.notice = note("r5.child.offRamp");
+    speak(s, { kind: "key", key: "r5.child.offRamp" }, true);
+    save(s);
+    return;
+  }
   e.rung = Math.min(3, e.rung + 1);
   showHint(s);
   s.notice = note("child.clue");
@@ -490,6 +503,7 @@ function startTurn(s: Draft, aiReady: boolean) {
   endListening(s);
   fx(s, { type: "clearPaste" });
   s.captured = false;
+  s.offRamp = false;
   s.keep = false;
   s.heard = "";
   s.lastResult = null;
@@ -671,6 +685,7 @@ function apply(s: Draft, result: TurnResult, final: boolean, reason: CheckReason
 /** go (turn.js:425-435). */
 function go(s: Draft, step: number) {
   s.previousAnswer = "";
+  s.offRamp = false;
   s.nudge = false;
   endListening(s);
   if (s.index + step >= s.questions.length) {
@@ -789,6 +804,9 @@ export function learnerReducer(state: LearnerState, event: LearnerEvent): Learne
     }
     case "CLUE":
       giveClue(s);
+      return s;
+    case "OFFRAMP_CLOSE":
+      s.offRamp = false;
       return s;
     case "TAP":
       capture(s, event.label, "tap", null);

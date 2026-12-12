@@ -41,6 +41,8 @@ class Ladder(BaseModel):
     rung_1_highlights: Words = Field(default_factory=list)
     rung_2_similar_example: Line = ""
     rung_3_narrow_choices: Words = Field(default_factory=list)
+    # Clue 3 as a literal sentence with the key word left blank ("___"). Empty on older cards.
+    rung_3_cloze_stem: Line = ""
 
 
 class Card(BaseModel):
@@ -73,6 +75,13 @@ def leak_warnings(card: dict) -> list[str]:
                    if not contains_phrase(question, h)]
     if highlighted:
         warnings.append("Highlights must be words from the question: " + ", ".join(highlighted))
+    stem = ladder.get("rung_3_cloze_stem", "")
+    if stem:
+        given = sorted({a for a in answers if contains_phrase(stem.replace("___", " "), a)})
+        if given:
+            warnings.append("The sentence to finish gives away: " + ", ".join(given))
+        if "___" not in stem:
+            warnings.append("The sentence to finish needs a blank (___) where the answer goes.")
     if ladder.get("rung_3_narrow_choices"):
         warnings.append("The last hint narrows to 2 choices, one of them correct. Check it.")
     return warnings
@@ -110,6 +119,8 @@ def clean_cards(raw: list[dict]) -> list[dict]:
         repeats = normalize(ladder["rung_2_similar_example"]).startswith(key)
         if repeats or any(w.startswith("The example hint") for w in leak_warnings(card)):
             ladder["rung_2_similar_example"] = ""
+        if any(w.startswith("The sentence to finish") for w in leak_warnings(card)):
+            ladder["rung_3_cloze_stem"] = ""
         ladder["rung_1_highlights"] = [h for h in ladder["rung_1_highlights"]
                                        if contains_phrase(card["question_literal"], h)]
         out.append(card)

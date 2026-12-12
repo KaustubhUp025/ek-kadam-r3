@@ -13,12 +13,13 @@
       },
       "tap_choices": [
         { "label": "To make food", "icon": "leaf" },
-        { "label": "To stay warm", "icon": "sun" },
+        { "label": "To stay warm", "icon": "home" },
         { "label": "To drink water", "icon": "water" }
       ],
       "scaffolding_ladder": {
         "rung_1_highlights": ["green plants", "need", "sunlight"],
         "rung_2_similar_example": "We need a gas flame to cook dal. A plant also needs something to do its kitchen work.",
+        "rung_3_cloze_stem": "A green plant uses sunlight to make its own ___.",
         "rung_3_narrow_choices": ["To make food", "To stay warm"]
       },
       "parent_approved": true
@@ -40,6 +41,7 @@
       "scaffolding_ladder": {
         "rung_1_highlights": ["save water", "home"],
         "rung_2_similar_example": "To save electricity, we switch off a fan when nobody is in the room. Think about water like that.",
+        "rung_3_cloze_stem": "To save water at home, I can ___.",
         "rung_3_narrow_choices": ["Use a bucket", "Use a hose pipe"]
       },
       "parent_approved": true
@@ -61,6 +63,7 @@
       "scaffolding_ladder": {
         "rung_1_highlights": ["animal", "milk"],
         "rung_2_similar_example": "A hen gives us eggs. Now think of the animal for your glass of doodh.",
+        "rung_3_cloze_stem": "The animal that gives us milk is the ___.",
         "rung_3_narrow_choices": ["Cow", "Crow"]
       },
       "parent_approved": true

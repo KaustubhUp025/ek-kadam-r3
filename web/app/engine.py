@@ -18,6 +18,12 @@ ANSWER_REACHED = "ANSWER_REACHED"
 
 ECHO_THRESHOLD = 0.65
 DRIFT_MIN_WORDS = 5
+# G10: a short phrase (2-4 content words) counts as drift only when it names an unmistakable
+# switch-off topic AND shares nothing with the question. Personal interests ("I like cricket") are
+# often a real bridge to the answer for autistic learners, so they are never listed here.
+SHORT_DRIFT_MARKERS = {"cartoon", "cartoons", "game", "games", "gaming", "youtube", "tv", "pizza",
+                       "hungry", "bhookh", "bhook", "khelna", "khel", "mobile", "phone",
+                       "कार्टून", "गेम", "खेल", "भूख", "मोबाइल", "टीवी"}
 
 FILLERS = {"um", "umm", "uh", "uhh", "hmm", "hm", "er", "ah", "aa", "matlab", "woh", "wo", "toh",
            "अम्म", "हम्म", "मतलब", "वो"}
@@ -296,7 +302,11 @@ def card_vocabulary(card: dict) -> set[str]:
 def looks_like_drift(card: dict, text: str) -> bool:
     said = content_words(text)
     if len(said) < DRIFT_MIN_WORDS:
-        return False
+        # Short phrases: only an unmistakable switch-off word with no link to the question at all.
+        if not 1 <= len(said) <= 4 or not any(w in SHORT_DRIFT_MARKERS for w in said):
+            return False
+        vocab = card_vocabulary(card)
+        return not any(stem(w) in vocab for w in said)
     if card.get("subject", "").lower().startswith("math"):
         if any(t.isdigit() or t in NUMBER_WORDS - {"do", "ek"} for t in said):
             return False

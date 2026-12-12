@@ -209,11 +209,14 @@ export class VadListener {
 
   /** vad.js:68-74 */
   private record(): void {
-    this.chunks = [];
+    // Each recorder keeps its own array: stop() hands over the old one's last chunk later, and that
+    // headerless tail must not become the start of the next segment's audio.
+    const chunks: Blob[] = [];
+    this.chunks = chunks;
     const Recorder = this.deps.MediaRecorder;
     if (!Recorder || !this.stream) return;
     const recorder = new Recorder(this.stream);
-    recorder.ondataavailable = (event) => { if (event.data.size) this.chunks.push(event.data); };
+    recorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
     recorder.start(250);
     this.recorder = recorder;
   }

@@ -93,14 +93,35 @@ export function cluesFor(card: Card): string[] {
   const out: string[] = [];
   if (l.rung_1_highlights.length) out.push(t("r5.clue.look", { words: l.rung_1_highlights.join(" · ") }));
   if (l.rung_2_similar_example) out.push(l.rung_2_similar_example);
-  if (l.rung_3_narrow_choices.length >= 2) out.push(t("r5.clue.either", { a: l.rung_3_narrow_choices[0], b: l.rung_3_narrow_choices[1] }));
+  if (l.rung_3_cloze_stem) out.push(l.rung_3_cloze_stem);
+  else if (l.rung_3_narrow_choices.length >= 2) out.push(t("r5.clue.either", { a: l.rung_3_narrow_choices[0], b: l.rung_3_narrow_choices[1] }));
   return out;
+}
+
+/** "Name two ...", "... and why?": two things to say in one answer. A note for the grown-up only. */
+export function asksTwoThings(question: string): boolean {
+  return /\b(?:name|give|list|write|tell(?: me)?) (?:any )?(?:two|three|four|2|3|4)\b/i.test(question)
+    || /\b(?:and|also) (?:why|how)\b/i.test(question);
 }
 
 export function CardEditor({ card, index, edited, onApprove, onEdit, onRemove, meanings = [], onUndo }: CardEditorProps) {
   const ladder = card.scaffolding_ladder;
   const [warnings, setWarnings] = useState<string[]>([]);
   const [viaWispr, setViaWispr] = useState(false);
+  // G1: after the question changes, its old hints may no longer fit. Offer a one-tap refresh; never do it unasked.
+  const [stale, setStale] = useState(false);
+  const [refresh, setRefresh] = useState<"idle" | "busy" | "failed">("idle");
+  const refreshHints = () => {
+    setRefresh("busy");
+    routes.refreshHints(card.question_literal, card.subject).then(({ card: fresh }) => {
+      onEdit((c) => {
+        c.scaffolding_ladder = fresh.scaffolding_ladder;
+        c.tap_choices = fresh.tap_choices;
+        c.concept_rubric = fresh.concept_rubric;
+      });
+      setStale(false); setRefresh("idle");
+    }).catch(() => setRefresh("failed"));
+  };
   // Read at commit time: the state update from onWispr is not visible to a commit in the same event.
   const viaWisprRef = useRef(false);
   const markWispr = () => { viaWisprRef.current = true; setViaWispr(true); };
@@ -127,6 +148,13 @@ export function CardEditor({ card, index, edited, onApprove, onEdit, onRemove, m
       </header>
       <p className="card-q" id={`cardQ${n}`}>{card.question_literal}</p>
       {edited && viaWispr ? <p className="wf-badge via-wispr"><IconWave size={18} />{t("r5.prep.viaWispr")}</p> : null}
+      {asksTwoThings(card.question_literal) ? <p className="note two-things">{t("parent.twoThings")}</p> : null}
+      {stale ? <div className="note stale-hints" role="status">
+        <p>{t("parent.staleHints")}</p>
+        <button type="button" className="btn btn-stone btn-adult" onClick={refreshHints} disabled={refresh === "busy"}>
+          {t(refresh === "busy" ? "parent.refreshing" : "parent.refreshHints")}</button>
+        {refresh === "failed" ? <p className="note">{t("parent.refreshFailed")}</p> : null}
+      </div> : null}
       <div className="warnings">{warnings.map((w) => <p key={w} className="note">{serverText(w)}</p>)}</div>
       <footer className="card-foot">
         {/* One checkbox for the whole life of the card. Approved, it is display:none (r5pages.css): the
@@ -141,7 +169,7 @@ export function CardEditor({ card, index, edited, onApprove, onEdit, onRemove, m
           <summary className="btn btn-stone btn-adult">{t("r5.prep.editWith")}</summary>
           <div className="edit-body">
             <Field label={t("parent.fQuestion")} value={card.question_literal} multiline speak required onWispr={markWispr}
-              onCommit={(v) => onEdit((c) => { c.question_literal = v; }, viaWisprRef.current)} />
+              onCommit={(v) => { if (v.trim() !== card.question_literal) setStale(true); onEdit((c) => { c.question_literal = v; }, viaWisprRef.current); }} />
             <div className="grid2">
               <Field label={t("parent.fChoices")} value={card.tap_choices.map((c) => c.label).join(", ")}
                 onCommit={(v) => onEdit((c) => {
@@ -152,6 +180,8 @@ export function CardEditor({ card, index, edited, onApprove, onEdit, onRemove, m
                 onCommit={(v) => onEdit((c) => { c.concept_rubric.required = v.split("\n").map(list).filter((g) => g.length).slice(0, 5); }, viaWisprRef.current)} />
               <Field label={t("parent.fExample")} value={ladder.rung_2_similar_example} multiline speak onWispr={markWispr}
                 onCommit={(v) => onEdit((c) => { c.scaffolding_ladder.rung_2_similar_example = v; }, viaWisprRef.current)} />
+              <Field label={t("parent.fStem")} value={ladder.rung_3_cloze_stem ?? ""} multiline onWispr={markWispr}
+                onCommit={(v) => onEdit((c) => { c.scaffolding_ladder.rung_3_cloze_stem = v; }, viaWisprRef.current)} />
               <Field label={t("parent.fNarrow")} value={ladder.rung_3_narrow_choices.join(", ")}
                 onCommit={(v) => onEdit((c) => { c.scaffolding_ladder.rung_3_narrow_choices = list(v).slice(0, 2); })} />
             </div>

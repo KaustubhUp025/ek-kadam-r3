@@ -175,9 +175,17 @@ describe("a question cannot be emptied", () => {
     expect(card.className).toContain("approved");
     expect(edits).toEqual([]);
   });
+  it("a changed question offers new clues, and never makes them unasked", async () => {
+    const { card, boxes } = await open();
+    expect(card.querySelector(".stale-hints")).toBeNull();
+    boxes[0].value = evs[0].question_literal + " Explain.";
+    fireEvent.blur(boxes[0]);
+    await flush(); await flush();
+    expect(card.querySelector(".stale-hints button")).not.toBeNull();
+  });
   it("other fields may still be emptied", async () => {
     const { boxes } = await open();
-    const example = boxes[boxes.length - 1];
+    const example = boxes[2]; // question, answer words, example, then the sentence to finish
     example.value = "";
     fireEvent.blur(example);
     await flush();

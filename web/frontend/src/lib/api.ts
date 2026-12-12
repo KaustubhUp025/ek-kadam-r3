@@ -259,6 +259,8 @@ export const routes = {
   status: () => api<Status>("/api/status"),
   samples: () => api<SampleDeck[]>("/api/samples"),
   accounts: () => api<{ accounts: boolean }>("/api/accounts"),
+  refreshHints: (question: string, subject: string) => api<{ card: Card; engine: "model" | "rules"; warnings: string[] }>(
+    "/api/cards/refresh", { method: "POST", headers: { "content-type": "application/json", ...bearer() }, body: JSON.stringify({ question, subject }) }),
   check: (card: Card) => postJson<{ warnings: string[] }>("/api/check", { card }),
   // Signed in, the compile also creates the sheet (r5 Part 2): the family token rides along.
   // The sheet's language rides along; with no title the server takes the page's first line.

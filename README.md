@@ -46,6 +46,12 @@ moves by itself, one question at a time, long pauses allowed, and a quiet break 
 - **Family accounts.** A family code plus a 6-digit PIN, or Google sign-in. Sheets live on the server,
   and a parent can delete a session. A teacher link gives read-only progress.
 - **Notebook.** Finished sheets, a revisit list and "words I cleared".
+- **Voice commands for 16+ with Wispr Flow.** Say "give me a clue", "read that again", "save partial" or
+  "next link"; each asks for a tap to confirm where it changes anything, and a full answer sentence that
+  merely contains one of those words does nothing. One switch (`VOICE_COMMANDS_ON` in
+  `web/frontend/src/study/voiceCommands.ts`) turns them off.
+- **Idea chips and two-part questions.** After an answer the app shows which ideas were reached, partly
+  reached or different, without giving the answer; a parent is told when one card asks two things.
 - **Hindi and English.** The whole interface, with everyday Hindi rather than formal words.
 - **Works offline.** A service worker keeps the samples and the learner's page usable; the app says
   plainly what needs the network.
@@ -158,8 +164,8 @@ cd web && UI=react ACCOUNTS=memory python -m uvicorn app.main:app --port 8093
 node tests/e2e/consent_agent.mjs --url http://127.0.0.1:8093     # also slice5, account, i18n
 ```
 
-At the last release: frontend 381 tests, consent 14/14, slice5 34/34, account 41/41, i18n 16/16, and a
-manual pass on a Pixel 8 and on Windows Chrome with the AI on. The Firestore tests need the Firestore
+At the last release: backend and frontend suites green, consent 14/14, slice5 34/34, account 41/41, i18n 16/16, and a
+manual pass on a Pixel 8 and on Windows Chrome with the AI on, including the 16-17 consent gates. The Firestore tests need the Firestore
 emulator and fail without it.
 
 ## What we have and have not tested
@@ -169,8 +175,9 @@ emulator and fail without it.
   used an earlier build to finish one assignment. One user and one assignment is a start, not evidence.
 - Real Wispr Flow on Windows was recorded in the Round 2 demo. The voices in that video are
   synthetic (Gemini TTS) played into the microphone, so Wispr's transcription is real.
-- **Not yet:** a supervised session with an autistic child. Voice and PDF upload were not part of the
-  last release's manual pass. Nothing about learning outcomes has been measured.
+- **Not yet:** a supervised session with an autistic child. Real speech recognition (Wispr Flow and the
+  browser's) and the 16+ voice commands were only tested by the builder in short sessions, and a camera photo
+  upload was not part of the last manual pass. Nothing about learning outcomes has been measured.
 - Tested with computer-generated voices, not children. Photo reading was tried on a few web images:
   a tilted exam paper was reported unreadable. Always compare the "What the AI read" box with the page.
 
@@ -179,8 +186,9 @@ emulator and fail without it.
 - In under-16 mode the child's audio goes to this app's own speech service and is not saved by our
   code. Wispr Flow and the browser's speech service send audio to their makers. A parent should agree
   before any child uses voice.
-- Photos are read briefly by Google's AI (possibly outside India). Distress and self-harm text is
-  not stored.
+- Photos, PDFs and pasted 16+ pages go to Google's AI only where the family agreed: 18+, or 16-17 with the
+  guardian's agreement to the text that names it. Otherwise the app uses plain rules and asks for text.
+  Photos are read briefly by Google's AI (possibly outside India). Distress and self-harm text is not stored.
 - This is a prototype. It has no verifiable parental consent step, which India's DPDP Act will
   require before a real launch.
 - The session sheet records how a learner worked. It is not an assessment or a diagnosis.

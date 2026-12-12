@@ -69,6 +69,7 @@
           "not clear"
         ],
         "rung_2_similar_example": "If you miss a line in a video on the phone, you tap back to listen to it. You can ask a person for that too.",
+        "rung_3_cloze_stem": "The words were not clear. I can ask my teacher to ___.",
         "rung_3_narrow_choices": [
           "Please say it again",
           "Look at the board"
@@ -134,6 +135,7 @@
           "your book"
         ],
         "rung_2_similar_example": "If a shopkeeper uses a word you do not know, you can ask about it. You can do the same with a book.",
+        "rung_3_cloze_stem": "I do not understand this word. I can ask my teacher for its ___.",
         "rung_3_narrow_choices": [
           "What does this word mean?",
           "Turn to the next page"
@@ -212,6 +214,7 @@
           "your teacher"
         ],
         "rung_2_similar_example": "When the TV volume is too high at home, you can ask someone to make it softer. You can use words with your teacher too.",
+        "rung_3_cloze_stem": "The noise hurts my ears. I can ask my teacher for a ___.",
         "rung_3_narrow_choices": [
           "It is too loud. Can I take a break?",
           "Look at the clock"

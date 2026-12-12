@@ -425,3 +425,7 @@ body:not(.learner) .appbar { background: var(--bg); }
 .fb-auto input { width: 24px; height: 24px; }
 .smart-ask p { margin: 0 0 var(--space-3); }
 .smart-pill { font-size: var(--text-s); }
+/* 16+ voice commands: a still line under the answer box saying what was heard. */
+.voice-heard { border-left: 4px solid var(--line-strong); padding-left: var(--space-3); }
+.voice-heard p { margin: var(--space-2) 0; }
+.voice-help { margin: 0; }

@@ -32,6 +32,28 @@ export function support(e: SessionEntry): Level {
   return "independent";
 }
 
+export type Idea = "reached" | "partial" | "different";
+
+// engine.contains_phrase in the browser: whole words on normalized text, tolerant of plurals.
+const stems = (text: string) => text.normalize("NFC").replaceAll("’", "'").toLowerCase().replace(/[^\p{L}\p{M}\p{N}' ]/gu, " ")
+  .split(/\s+/).filter(Boolean).map((w) => (w.length > 3 && w.endsWith("s") ? w.slice(0, -1) : w)).join(" ");
+const holds = (text: string, phrase: string) => stems(phrase) !== "" && ` ${stems(text)} `.includes(` ${stems(phrase)} `);
+
+/** Which of the parent's answer words the learner's own words hold. A word the question already says is no
+ *  evidence (as on the server), so repeating the question never reads "reached". Rules only, for the grown-up's
+ *  sheet; null when there is nothing fair to say: no answer words, no answer, or only the question's words. */
+export function idea(card: Card | undefined, answer: string): Idea | null {
+  if (!card || !answer.trim()) return null;
+  const all = card.concept_rubric?.required ?? [];
+  const groups = all.map((g) => g.filter((w) => !holds(card.question_literal, w))).filter((g) => g.length);
+  if (!groups.length) return null;
+  const hit = groups.filter((g) => g.some((w) => holds(answer, w))).length;
+  if (hit === groups.length) return "reached";
+  if (hit) return "partial";
+  // Only the question's words: an echo, or a retelling that reuses them. The words cannot tell.
+  return all.some((g) => g.some((w) => holds(card.question_literal, w) && holds(answer, w))) ? null : "different";
+}
+
 const howText = (e: SessionEntry) =>
   e.how ? t(({ voice: "sheet.byVoice", typed: "sheet.byTyped", tap: "sheet.byTap" } as Record<string, string>)[e.how] ?? e.how)
     : t("sheet.notFinished");
@@ -219,10 +241,13 @@ export function SheetPage() {
                 const level = support(e);
                 const card = deck[i];
                 const edited = card ? Boolean(originals[card.card_id]) : false;
+                // Only when the card at this place is still the question that was answered.
+                const found = card?.question_literal === e.question ? idea(card, e.answer) : null;
                 return (
                   <li key={`${i}-${e.question}`} className={`barcard ${level === "independent" ? "bar-done" : level === "notFinished" ? "bar-none" : "bar-now"} a5-row`}>
                     <p className="said-q">{t("r5.done.qLine", { n: i + 1, q: e.question })}</p>
                     {e.answer ? <p className="said-a">“{e.answer}”</p> : null}
+                    {found ? <p className="a5-idea"><span className="tag tag-clue-outline">{t(`r5.sheet.idea.${found}`)}</span></p> : null}
                     <p className="a5-meta">
                       {level === "independent" ? <span className="a5-own">{t("sheet.independent")}</span>
                         : level === "notFinished" ? <span className="tag tag-clue-outline">{t("r5.done.waiting")}</span>

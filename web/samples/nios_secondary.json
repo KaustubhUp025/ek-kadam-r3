@@ -49,6 +49,7 @@
           "hot tea"
         ],
         "rung_2_similar_example": "A wooden ladle stays cool in the same pot of dal. Think about what the spoon is made of.",
+        "rung_3_cloze_stem": "The spoon becomes hot because steel is a ___.",
         "rung_3_narrow_choices": [
           "Metal passes heat along",
           "The tea has sugar in it"
@@ -111,6 +112,7 @@
           "every citizen"
         ],
         "rung_2_similar_example": "A housing society rule may say every family can use the park. The Constitution has rules like that for all people in India.",
+        "rung_3_cloze_stem": "Every citizen of India has the right to ___.",
         "rung_3_narrow_choices": [
           "Right to equality",
           "Right to a government job"
@@ -162,6 +164,7 @@
           "How much do you pay"
         ],
         "rung_2_similar_example": "A 200 rupee bag at 10 percent off: 10 percent of 200 is 20, so you pay 180.",
+        "rung_3_cloze_stem": "10 percent off 500 rupees means I pay ___ rupees.",
         "rung_3_narrow_choices": [
           "450 rupees",
           "510 rupees"

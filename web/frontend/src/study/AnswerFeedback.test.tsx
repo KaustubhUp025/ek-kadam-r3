@@ -134,11 +134,13 @@ describe("Smart check (18+, own sheet)", () => {
     expect(c.querySelector(".smart-pill")!.textContent).toBe("Basic check: no AI");
   });
 
-  it("says when the basic check stood in for the model", async () => {
+  // The keyword rules often decide without any model (a complete answer, "I don't know"): the pill names the
+  // learner's setting, and never tells them something fell back.
+  it("keeps the learner's setting on the pill when the rules decided the answer", async () => {
     localStorage.setItem("ek.settings", JSON.stringify({ smartCheck: true }));
     const { c, sent } = await openOwn({ ...match, source: "rules" });
     await sent();
-    expect(c.querySelector(".smart-pill")!.textContent).toBe("Smart check: basic check used this time");
+    expect(c.querySelector(".smart-pill")!.textContent).toBe("Smart check: Google AI");
   });
 });
 

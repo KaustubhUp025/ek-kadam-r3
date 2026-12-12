@@ -175,3 +175,39 @@ def test_upload_needs_sign_in_age_band_and_a_readable_page(monkeypatch):
     assert client.post("/api/sheets/16plus/compile-file", files=f).status_code == 401
     assert client.post("/api/sheets/16plus/compile-file", files=f, headers=bearer(_family(None))).status_code == 403
     assert client.post("/api/sheets/16plus/compile-file", files=f, headers=bearer(_family("18"))).status_code == 422
+
+
+def _teen(covers_doubts: bool) -> str:
+    token = _family("1617")
+    resp = client.post("/api/family/guardian-declaration", headers=bearer(token),
+                       json={"given": True, "at": "2026-12-13T10:00:00Z", "covers_doubts": covers_doubts})
+    assert resp.status_code == 200, resp.text
+    return token
+
+
+def test_a_16_17_page_goes_to_google_only_if_the_guardian_agreed_to_that(monkeypatch):
+    monkeypatch.setattr(sheets, "_ai_ok", lambda *a: True)
+    monkeypatch.setattr(guard, "spend", lambda: True)
+    calls = []
+    monkeypatch.setattr(gemini_client, "compile_links", lambda *a: calls.append(a) or MODEL_LINKS)
+    no = client.post("/api/sheets/16plus/compile", json={"text": PAGE}, headers=bearer(_teen(False)))
+    assert no.status_code == 200 and no.json()["engine"] == "rules" and calls == []      # the page stayed here
+    yes = client.post("/api/sheets/16plus/compile", json={"text": PAGE}, headers=bearer(_teen(True)))
+    assert yes.status_code == 200 and yes.json()["engine"] == "model" and len(calls) == 1
+
+
+def test_a_16_17_upload_is_read_by_google_only_if_the_guardian_agreed_to_that(monkeypatch):
+    import app.main as main
+    _upload_setup(monkeypatch, PAGE.split(". "))
+    seen = []
+    class Reader:
+        @staticmethod
+        def compile_cards(text="", images=None):
+            seen.append(images)
+            return {"cards": [], "transcript": PAGE.split(". ")}
+    monkeypatch.setattr(main, "_vision", lambda: Reader)
+    f = {"file": ("p.pdf", b"%PDF", "application/pdf")}
+    no = client.post("/api/sheets/16plus/compile-file", files=f, headers=bearer(_teen(False)))
+    assert no.status_code == 403 and "Paste the page as text" in no.json()["detail"] and seen == []   # nothing was sent
+    yes = client.post("/api/sheets/16plus/compile-file", files=f, headers=bearer(_teen(True)))
+    assert yes.status_code == 200 and len(seen) == 1

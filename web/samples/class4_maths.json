@@ -19,6 +19,7 @@
       "scaffolding_ladder": {
         "rung_1_highlights": ["4 rows", "6 mangoes", "How many"],
         "rung_2_similar_example": "2 rows of 3 laddoos: count 3, then 3 more. That makes 6 laddoos.",
+        "rung_3_cloze_stem": "4 rows of 6 mangoes make ___ mangoes.",
         "rung_3_narrow_choices": ["10", "24"]
       },
       "parent_approved": true
@@ -40,6 +41,7 @@
       "scaffolding_ladder": {
         "rung_1_highlights": ["50 rupees", "10 rupees", "left"],
         "rung_2_similar_example": "You have 5 toffees and give away 1. Count what stays in your hand.",
+        "rung_3_cloze_stem": "Riya has ___ rupees left.",
         "rung_3_narrow_choices": ["40 rupees", "60 rupees"]
       },
       "parent_approved": true
@@ -61,6 +63,7 @@
       "scaffolding_ladder": {
         "rung_1_highlights": ["sides", "triangle"],
         "rung_2_similar_example": "A square has 4 sides. Draw a triangle with your finger and count each line.",
+        "rung_3_cloze_stem": "A triangle has ___ sides.",
         "rung_3_narrow_choices": ["3", "4"]
       },
       "parent_approved": true

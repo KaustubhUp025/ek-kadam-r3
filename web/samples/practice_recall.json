@@ -52,6 +52,7 @@
           "umbrella"
         ],
         "rung_2_similar_example": "When there is a traffic jam, the auto takes longer to come. Think about the weather in the story.",
+        "rung_3_cloze_stem": "The school bus came late because of the ___.",
         "rung_3_narrow_choices": [
           "It came late because of the rain",
           "It came early"
@@ -122,6 +123,7 @@
           "three times"
         ],
         "rung_2_similar_example": "At Diwali, fireworks make a big bang, so some people step inside the house. What happened with the cooker?",
+        "rung_3_cloze_stem": "Aman covered his ears because the cooker was ___.",
         "rung_3_narrow_choices": [
           "The whistle was too loud",
           "He was hungry"
@@ -189,6 +191,7 @@
           "one week"
         ],
         "rung_2_similar_example": "Making tea has steps: first the pan, then the tea leaves, then the milk. What did Meera do first?",
+        "rung_3_cloze_stem": "First Meera put a seed in the soil. Every day after that, she ___.",
         "rung_3_narrow_choices": [
           "She planted a seed and gave it water",
           "She bought a flower"

@@ -15,6 +15,8 @@ import { account, saveSettings, settings } from "../lib/storage";
 import { useShell } from "../shell/ShellContext";
 import { useSpeech } from "../hooks/useSpeech";
 import { IDEA_VOICE, ideaSpeech } from "./ideaSpeech";
+import { useVoiceCommands, type Heard } from "./useVoiceCommands";
+import { VOICE_COMMANDS_ON } from "./voiceCommands";
 import { Btn, BtnLink, ClueRung, DoubtCard, IdeaCard, Reflection, Segmented, SpineStrip, stateWord, Tag, WisprField, type StepState } from "../ui/kit";
 import { IconBack, IconCopy, IconCup, IconDoc, IconMap, IconMic, IconPen, IconSpeaker } from "../ui/icons";
 
@@ -263,7 +265,10 @@ function LinkDesk({ sheet, steps, onLink, onMoveOn, onOriginal, onDraft, onFinis
   const smartHere = onServer && sheet.learner_18_plus;
   const done = reply?.intent === "COMPLETE";
   const [notAnswer, setNotAnswer] = useState("");   // words the check read as no answer
+  const speaker = useSpeech();
+  const { lang } = useShell();
   const check = async () => {
+    voice.clear();
     let r: AnswerCheck;
     try { r = await checkLinkAsync(sheet.sheet_id, link, text, "typed", smartHere && smart === true, getLang()); } catch (e) {
       // Offline problem 1: nothing was checked, so give no verdict; the words stay in the box and in the draft.
@@ -340,6 +345,29 @@ function LinkDesk({ sheet, steps, onLink, onMoveOn, onOriginal, onDraft, onFinis
   };
 
   const paused = !!link.paused_by_doubt_id || !!activeDoubt;
+  // Leaving a finished link, from its button or a confirmed voice command: one place, so both stay the same.
+  const goNext = () => { setReply(null); onMoveOn(idx, "done"); if (lastOne) onFinish(); };
+  const maxRung = Math.min(3, link.clues.length);
+  const readIdea = () => void speaker.play(ideaSpeech(link, false),
+    { who: IDEA_VOICE, ref: liveRef(sheet, { kind: "link_idea", link_id: link.link_id, with_example: false }, lang) });
+
+  // 16+ hands-free commands through Wispr Flow (learners of 18 and over only, as Wispr is). A clue, reading
+  // aloud and opening the doubt box run by themselves; saving or moving on waits for one tap, as neither can
+  // be taken back. Each has its own button on this screen too.
+  const [offer, setOffer] = useState<null | "partial" | "next" | "checkFirst" | "notNow">(null);
+  const runCommand = ({ command, before }: Heard) => {
+    setText(before);   // the command is not part of the answer
+    if (command.kind === "read") { readIdea(); return; }
+    if (command.kind === "next") { setOffer(done && !paused ? "next" : "checkFirst"); return; }
+    if (paused || done) { setOffer("notNow"); return; }
+    if (command.kind === "partial") setOffer("partial");
+    else if (command.kind === "clue") { if (rung < maxRung) openClue(); else setOffer("notNow"); }
+    else if (onServer) { setDoubtText(command.question); setActiveDoubt(null); setDoubtOpen(true); }
+    else setOffer("notNow");
+  };
+  const voice = useVoiceCommands(VOICE_COMMANDS_ON && !!sheet.learner_18_plus, runCommand);
+  const typed = (value: string) => { setOffer(null); setText(value); voice.onChange(text, value); };
+  const keepWords = () => { if (!voice.heard) return; setText(voice.heard.after); setOffer(null); voice.clear(); };
 
   // After every hook: an early return above them crashed the page on "Take a break".
   if (onBreak) {
@@ -368,7 +396,7 @@ function LinkDesk({ sheet, steps, onLink, onMoveOn, onOriginal, onDraft, onFinis
           {reply ? (
             <AnswerFeedback check={reply} step={link.label} last={lastOne} voice={liveRef(sheet, { kind: "feedback", link_id: link.link_id }, getLang())} onStarter={useStarter} onAdd={() => answerBox()?.focus()}
               onClear={() => rewrite("")} onBack={() => rewrite(link.spoken_text)} onShowStep={() => setIdea(true)}
-              onNext={() => { setReply(null); onMoveOn(idx, "done"); if (lastOne) onFinish(); }}
+              onNext={goNext}
               onBreak={() => { setReply(null); setOnBreak(true); }}
               onStop={async () => { if (await savePartial()) onStopped(); }}
               onKeep={() => setReply(null)}
@@ -378,8 +406,20 @@ function LinkDesk({ sheet, steps, onLink, onMoveOn, onOriginal, onDraft, onFinis
               note={checked.missing ? t("r5.study.addPart") : t(lastOne ? "r5.study.lastDone" : "r5.study.linkDone")} />) : null}
           {rung > 0 ? <div className="clue-list">{link.clues.slice(0, rung).map((c, i) => <ClueRung key={i} n={i + 1} text={c} />)}</div> : null}
           {link.stem_options ? <StemPicker stem={link.stem_options} /> : null}
-          <WisprField id="linkWords" label={t("r5.study.wordsLink", { n: link.link_id })} state={text ? "filled" : "empty"} value={text} onChange={setText}
+          <WisprField id="linkWords" label={t("r5.study.wordsLink", { n: link.link_id })} state={text ? "filled" : "empty"} value={text} onChange={typed}
             wisprOff={!sheet.learner_18_plus} />
+          {voice.heard ? (
+            <div className="voice-heard">
+              <p role="status">{t("r5.cmd.heard", { words: voice.heard.words })}</p>
+              {offer === "checkFirst" ? <p role="status">{t("r5.cmd.checkFirst")}</p> : null}
+              {offer === "notNow" ? <p role="status">{t("r5.cmd.notNow")}</p> : null}
+              <div className="row">
+                {offer === "partial" && !paused && !done ? <Btn variant="primary" onPress={() => { voice.clear(); setOffer(null); void savePartial(); }}>{t("r5.cmd.yesPartial")}</Btn> : null}
+                {offer === "next" && done && !paused ? <Btn variant="primary" onPress={() => { voice.clear(); setOffer(null); goNext(); }}>{t("r5.cmd.yesNext")}</Btn> : null}
+                <Btn variant="link" onPress={keepWords}>{t("r5.cmd.keep")}</Btn>
+              </div>
+            </div>
+          ) : VOICE_COMMANDS_ON && sheet.learner_18_plus ? <p className="muted voice-help">{t("r5.cmd.help")}</p> : null}
           <div className="row">
             <Btn variant="primary" onPress={check} disabled={!text.trim() || paused || done}>{t("r5.study.check")}</Btn>
             <Btn variant="outline" disabled={paused || done} onPress={savePartial}>
@@ -387,12 +427,12 @@ function LinkDesk({ sheet, steps, onLink, onMoveOn, onOriginal, onDraft, onFinis
           </div>
           {smartHere && smart !== undefined ? (
             <div className="row"><Btn variant="link" onPress={() => onSmart(!smart)}>
-              <span className="smart-pill">{t(smart && reply?.source !== "rules" ? "r5.smart.on" : smart ? "r5.smart.onBasic" : "r5.smart.off")}</span></Btn></div>) : null}
+              <span className="smart-pill">{t(smart ? "r5.smart.on" : "r5.smart.off")}</span></Btn></div>) : null}
           {notSaved ? <p className="muted not-saved" role="status">{t("r5.study.notSaved")}</p> : null}
           {offlineCheck ? <p className="muted not-saved offline-check" role="status">{t("r5.offline.check")}</p> : null}
           <div className="row">
-            {rung < Math.min(3, link.clues.length)
-              ? <Btn variant="tint" disabled={paused || done} onPress={openClue}>{t("r5.study.needClue", { n: Math.min(3, link.clues.length) - rung })}</Btn> : null}
+            {rung < maxRung
+              ? <Btn variant="tint" disabled={paused || done} onPress={openClue}>{t("r5.study.needClue", { n: maxRung - rung })}</Btn> : null}
             <Btn variant="tint" icon={<IconCup />} disabled={paused} onPress={() => setOnBreak(true)}>{t("r5.child.break")}</Btn>
           </div>
           {onDraft && !done ? <div className="row"><Btn variant="primary" onPress={onDraft}>{t("r5.study.draftTitle")}</Btn></div> : null}
@@ -403,12 +443,13 @@ function LinkDesk({ sheet, steps, onLink, onMoveOn, onOriginal, onDraft, onFinis
             <ActiveDoubt doubt={activeDoubt} live={googleOk(sheet, smart)} onResume={resumeLink}
               onAnother={anotherDoubt} />
           ) : doubtOpen && signedIn && !sample ? (
-            <DoubtAskPane linkId={link.link_id} wisprOff={!sheet.learner_18_plus} onAsk={askDoubt} problem={doubtProblem} initial={doubtText}
+            <DoubtAskPane key={doubtText} linkId={link.link_id} wisprOff={!sheet.learner_18_plus} onAsk={askDoubt} problem={doubtProblem} initial={doubtText}
               onCancel={() => { setDoubtOpen(false); setDoubtProblem(null); toAnswer(); }} />
           ) : (
             <DoubtSidebar linkId={link.link_id} signedIn={signedIn} sample={sample}
               onOpen={() => { setDoubtText(""); setDoubtOpen(true); }} />
           )}
+          <Btn variant="outline" full icon={<IconSpeaker />} onPress={readIdea}>{t("r5.cmd.listen")}</Btn>
           <Btn variant="outline" full icon={<IconDoc />} aria-expanded={idea} onPress={() => setIdea(!idea)}>{t("r5.study.viewIdea", { n: link.link_id })}</Btn>
           {idea ? <>
             <IdeaCard n={link.link_id} of={sheet.links.length}><p className="idea-title">{link.label}</p><p className="idea-text">{link.idea_text}</p>

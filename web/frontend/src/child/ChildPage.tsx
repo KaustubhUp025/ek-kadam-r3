@@ -18,6 +18,7 @@ import { SETTLE_MS } from "../learner/timing";
 import { useShell } from "../shell/ShellContext";
 import { StatusLine } from "../shell/StatusLines";
 import { SafeButton } from "./SafeButton";
+import { reopenMic } from "./reopenMic";
 import { LandingWords, motionOff, useFresh } from "./motion";
 import { BackIcon, BulbIcon, CheckIcon, CupIcon, KeyboardIcon, MicIcon, PictureIcon, SpeakerIcon, pictureSrc } from "./icons";
 import { BtnLink, PauseMeter, TermGloss } from "../ui/kit";
@@ -34,6 +35,7 @@ const hasBrowserSpeech = (): boolean => {
 export function hintText(card: Card, rung: number): string {
   if (rung < 1) return "";
   if (rung === 1) return t("child.hint1");
+  if (rung >= 3 && card.scaffolding_ladder.rung_3_cloze_stem) return card.scaffolding_ladder.rung_3_cloze_stem;
   return card.scaffolding_ladder.rung_2_similar_example || t("child.hint2Default");
 }
 
@@ -41,6 +43,14 @@ export function hintText(card: Card, rung: number): string {
 export function clueLine(card: Card, rung: number): string {
   const marks = card.scaffolding_ladder.rung_1_highlights;
   return rung === 1 && marks.length ? t("r5.clue.look", { words: marks.join(" · ") }) : hintText(card, rung);
+}
+
+/** Clue 3 on a card with no sentence to finish, its pictures narrowed: the two pictures are the clue, so the
+ *  clue-2 example is neither shown nor read again. */
+export function picturesAreTheClue(card: Card, rung: number, picturesOn: boolean): boolean {
+  const ladder = card.scaffolding_ladder;
+  return rung >= 3 && picturesOn && !ladder.rung_3_cloze_stem
+    && (card.tap_choices ?? []).some((c) => ladder.rung_3_narrow_choices.includes(c.label));
 }
 
 /** Splits the question so clue words (rung 1+) can be marked: whole words only, as the server matches. */
@@ -93,6 +103,7 @@ export function ChildPage() {
 
   const speaker = useSpeech();
   const listener = useRef<VadListener | null>(null);
+  const speaking = useRef(0);   // counts spoken lines, so an older one never reopens the mic over a newer one
   const dictation = useRef<HTMLTextAreaElement>(null);
   const paste = useRef<PasteWatch | null>(null);
   const startButton = useRef<HTMLButtonElement>(null);
@@ -117,9 +128,12 @@ export function ChildPage() {
     const card = deck[index];
     if (!card) return "";
     if (what.kind === "question") return card.question_literal;
-    if (what.kind === "hint") return hintText(card, what.rung);
+    if (what.kind === "hint") {
+      if (picturesAreTheClue(card, what.rung, comfort.pictures)) return t("child.narrowed");
+      return hintText(card, what.rung).replace(/_{2,}/g, "...");   // the blank is heard as a pause, not "underscore"
+    }
     return t(what.key, what.params);
-  }, [deck]);
+  }, [deck, comfort.pictures]);
 
   // r5 live voice: on a server sheet, with the parent's consent, the server may read the question and
   // clues 2-3 in Google's voice (it checks that the consent came after the text named it). Fixed lines stay clips.
@@ -131,9 +145,12 @@ export function ChildPage() {
     const base = { sheet_id: sheetId, card_id: cardId, lang: shell.lang === "hi" ? "hi" as const : "en" as const, consent_at: consentAt };
     if (what === "own_words") return { ...base, kind: "own_words" };
     if (what.kind === "question") return { ...base, kind: "question" };
-    if (what.kind === "hint" && what.rung >= 2) return { ...base, kind: "clue", n: what.rung };
+    const card = deck[index];
+    if (what.kind === "hint" && what.rung >= 2 && !(card && picturesAreTheClue(card, what.rung, comfort.pictures))) {
+      return { ...base, kind: "clue", n: what.rung };
+    }
     return undefined;
-  }, [deck, shell.lang, preview]);
+  }, [deck, shell.lang, preview, comfort.pictures]);
 
   // speak (turn.js:58-67): the app holds the microphone while it talks, and stays quiet under Wispr.
   const speak = useCallback(async (effect: Extract<Effect, { type: "speak" }>, index: number) => {
@@ -145,8 +162,9 @@ export function ChildPage() {
       await new Promise((resolve) => setTimeout(resolve, effect.delayMs ?? SETTLE_MS));
       if (effect.turnId !== live.current.turnId) return;   // moved on (Next, Back, Break) while waiting
     }
-    await speaker.play(text, { rate: live.current.rate, ref: refFor(effect.what, index) });
-    if (current && listener.current === current) current.reset();
+    const mine = ++speaking.current;
+    const how = await speaker.play(text, { rate: live.current.rate, ref: refFor(effect.what, index) });
+    if (current) await reopenMic(how, () => speaking.current === mine && listener.current === current, () => current.reset());
   }, [speaker, textOf, refFor]);
 
   const runCheck = useCallback(async (effect: Extract<Effect, { type: "check" }>, index: number, dispatch: (e: LearnerEvent) => void) => {
@@ -199,7 +217,10 @@ export function ChildPage() {
       case "saveOnline": void saveSessionOnline(shell.lang).catch(() => {}); break;
       // r5 A4/A4s: finishing opens the all-done view here; the grown-up opens the sheet from it.
       case "navigate": if (effect.to === "/sheet") { setAllDone(true); void sheetWrite((id) => sheets.complete(id)); } else window.location.assign(effect.to); break;
-      case "focus": requestAnimationFrame(() => (effect.target === "resume" ? resumeButton : startButton).current?.focus()); break;
+      case "focus": requestAnimationFrame(() => {
+        if (effect.target === "next") document.getElementById("next")?.focus();
+        else (effect.target === "resume" ? resumeButton : startButton).current?.focus();
+      }); break;
       default: break;
     }
   }, [speak, speaker, runCheck, thirdParty, shell.lang, preview]);
@@ -376,9 +397,10 @@ export function ChildPage() {
         </ol>
         <div className="clue-callout" data-rung={rung} data-fresh={clueFresh || undefined} hidden={rung < 1 || captured}>
           {rung >= 1 ? <p className="clue-head"><span className="tag tag-clue-outline">{t("r5.tag.clueOf", { n: Math.min(rung, 3), of: 3 })}</span>
-            <span className="clue-kind">{t(rung === 1 ? "r5.clue.kind1" : rung === 2 ? "r5.clue.kind2" : "r5.clue.kind3")}</span></p> : null}
-          {rung >= 3 && state.choices === "narrow" ? <p className="narrowed">{t("child.narrowed")}</p> : null}
-          <p className="anchor" id="hint" aria-live="polite" hidden={rung < 1 || captured}>
+            <span className="clue-kind">{t(rung === 1 ? "r5.clue.kind1" : rung === 2 ? "r5.clue.kind2" : card.scaffolding_ladder.rung_3_cloze_stem ? "r5.clue.kind3" : "r5.clue.kind3pics")}</span></p> : null}
+          {/* One instruction at a time: with a sentence to finish, that is the clue. */}
+          {rung >= 3 && state.choices === "narrow" && !card.scaffolding_ladder.rung_3_cloze_stem ? <p className="narrowed">{t("child.narrowed")}</p> : null}
+          <p className="anchor" id="hint" aria-live="polite" hidden={rung < 1 || captured || (state.choices === "narrow" && picturesAreTheClue(card, rung, comfort.pictures))}>
             {clueLine(card, rung)}</p>
         </div>
         <p className="note anchor" id="anchor" aria-live="polite" hidden={!state.anchor}>
@@ -397,7 +419,8 @@ export function ChildPage() {
           ) : null))}
         </div>
         <StatusLine />   {/* with the answer, but outside the ruled sheet: the sheet holds only the learner's words (user, 9 Dec) */}
-        <div className="paper" aria-labelledby="wordsTitle">
+        {/* With no way to speak and the typing box put away there are no words to show: no empty sheet. */}
+        <div className="paper" aria-labelledby="wordsTitle" hidden={!canListen && !typingOpen && !state.heard}>
           <div className="paper-head">
             <span id="wordsTitle">{t("child.yourWords")}</span>
             {state.listening ? <span className="state-word listening-badge"><IconWave size={18} />
@@ -461,6 +484,13 @@ export function ChildPage() {
       </section>
 
       </div>
+
+      {state.offRamp && !captured ? <div className="row offramp" id="offRamp" role="group" aria-label={t("r5.child.offRamp")}>
+        <SafeButton id="offPick" className="outline" onPress={() => dispatch({ type: "OFFRAMP_CLOSE" })}><span>{t("r5.child.offRampPick")}</span></SafeButton>
+        {!adult && !preview ? <SafeButton id="offSave" className="outline" onPress={() => { saveForGrownup(); dispatch({ type: "OFFRAMP_CLOSE" }); }}>
+          <IconBookmark /><span>{t("r5.child.saveGrownup")}</span></SafeButton> : null}
+        <SafeButton id="offBreak" className="outline" onPress={() => dispatch({ type: "BREAK" })}><CupIcon /><span>{t("r5.child.break")}</span></SafeButton>
+      </div> : null}
 
       <div className="row desk-foot">
         <SafeButton id="back" className="tint" hidden={state.index === 0} onPress={() => dispatch({ type: "BACK" })}><BackIcon /><span>{t("child.back")}</span></SafeButton>

@@ -145,8 +145,13 @@ def resolve(fid: str, body: SpeakRequest) -> str:
             return _own_words(card.get("answer_text", ""))   # the child's own words may hold the answer: they said it
         if card.get("approval_status") != "approved":
             raise HTTPException(409, "Approve this question first.")
-        text = card["question_literal"] if body.kind == "question" else (
-            card["scaffolding_ladder"].get("rung_2_similar_example", "") if (body.n or 0) >= 2 else "")
+        ladder = card["scaffolding_ladder"]
+        if body.kind == "question":
+            text = card["question_literal"]
+        elif (body.n or 0) >= 3 and ladder.get("rung_3_cloze_stem"):
+            text = ladder["rung_3_cloze_stem"].replace("___", "...")
+        else:
+            text = ladder.get("rung_2_similar_example", "") if (body.n or 0) >= 2 else ""
         if any(contains_phrase(text, a) for a in _card_answers(card)):
             raise HTTPException(422, "This text holds an answer word, so it is not spoken.")
         return text
