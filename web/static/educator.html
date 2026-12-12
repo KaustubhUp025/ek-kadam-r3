@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Ek Kadam · Progress</title>
+  <link rel="icon" href="/static/assets/art/logo.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#f8f6f1">
+  <link rel="apple-touch-icon" href="/static/assets/icons/apple-touch-180.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="appbar noprint">
+  <div class="appbar-in">
+    <a class="brand" href="/"><img src="/static/assets/art/logo.svg" alt="">Ek Kadam</a>
+    <span class="appbar-gap"></span>
+    <a class="button quiet" href="/" id="eduBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span data-i18n="edu.back">Parent setup</span></a>
+    <button type="button" class="quiet" id="langToggle" lang="hi" data-i18n="lang.toggle">हिन्दी</button>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h1 id="eduTitle" data-i18n="edu.pageTitle">Progress</h1>
+    <p class="ribbon" id="eduWho" role="status"></p>
+  </section>
+  <div id="eduBody" hidden>
+    <section class="panel" aria-labelledby="sugTitle">
+      <h2 id="sugTitle" data-i18n="edu.suggestions">Changes to consider</h2>
+      <div id="suggestions"></div>
+      <h3 data-i18n="edu.changes">Changes the parent approved</h3>
+      <ul id="changes"></ul>
+    </section>
+    <section class="panel" aria-labelledby="profTitle">
+      <h2 id="profTitle" data-i18n="edu.profile">How the learner works</h2>
+      <p class="muted" id="profNote"></p>
+      <dl class="facts" id="facts"></dl>
+      <h3 data-i18n="edu.trend">Support level by session</h3>
+      <div class="scroll"><table id="trend"></table></div>
+      <h3 data-i18n="edu.depth">Clues used per answer, by subject</h3>
+      <p id="depth"></p>
+    </section>
+    <section class="panel" aria-labelledby="sesTitle">
+      <h2 id="sesTitle" data-i18n="edu.sessions">Sessions</h2>
+      <div id="sessions"></div>
+    </section>
+  </div>
+</main>
+<script src="/static/js/state.js"></script>
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/account.js"></script>
+<script src="/static/js/educator.js"></script>
+</body>
+</html>

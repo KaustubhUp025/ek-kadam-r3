@@ -1,0 +1,187 @@
+/* /judge in Kagaz Desk (P3). The X-Ray: the engine's rules light up one at a time, each state a tint plus a word.
+   Tokens only; every change is a --dur-1 swap (0 under reduced motion). */
+
+body.judge .appbar-in, main.page-judge { max-width: var(--page-wide); }
+body.judge .appbar { position: static; }
+#sound[aria-pressed="true"] { background: var(--action-soft); border-color: var(--action); }
+#sound[aria-pressed="false"] { border-color: var(--line-strong); color: var(--ink-soft); }
+
+/* ---- Hero: words on the paper, no box. */
+.page-judge .hero { padding: var(--space-3) 0 var(--space-3); }
+.page-judge .hero h1 { font-size: var(--text-display); max-width: 22ch; margin: 0 0 var(--space-3); text-wrap: balance; }
+.page-judge .hero .lead { font-size: var(--text-l); line-height: 1.5; max-width: var(--measure); color: var(--ink); }
+.page-judge .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0 var(--space-2); }
+.page-judge button.big, .page-judge .button.big { min-height: 52px; padding-inline: var(--space-5); font-size: var(--text-m); }
+
+/* ---- The lab: learner on the left, the decision list on the right. */
+.page-judge #try { scroll-margin-top: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.page-judge .lab { display: grid; gap: var(--space-5); margin-top: var(--space-4); scroll-margin-top: var(--space-3); align-items: start; }
+@media (min-width: 1024px) { .page-judge .lab { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-6); } }
+.page-judge .screen { display: grid; gap: var(--space-4); min-width: 0; }
+
+.page-judge .learner-card { display: grid; gap: var(--space-2); }
+.page-judge .learner-card h3 { font-size: var(--text-m); margin: 0; }
+.page-judge .learner-card .said { margin: 0; color: var(--ink-soft); font-size: var(--text-s); }
+.page-judge .learner-card .question { font-family: var(--font-body); font-size: var(--text-xl); font-weight: 500; line-height: 1.4; margin: var(--space-2) 0; }
+.page-judge .learner-card mark { background: var(--now-bg); color: var(--now-ink); border-bottom: 2px solid var(--now-line); padding: 0 2px; border-radius: 2px; }
+.page-judge #childView:empty { display: none; }
+.page-judge #childView { display: grid; gap: var(--space-2); border-top: 1px dashed var(--line); padding-top: var(--space-3); }
+.page-judge #childView > * { margin: 0; }
+.page-judge #childView .heard { color: var(--ink-soft); font-size: var(--text-s); }
+.page-judge #childView .note { font-size: var(--text-m); }
+.page-judge #childView .answer { font-size: var(--text-l); }
+.page-judge #childView h3 { font-size: var(--text-l); color: var(--done-ink); }
+.page-judge .learner-card .promise { margin: var(--space-2) 0 0; font-size: var(--text-xs); color: var(--ink-soft); }
+.page-judge .choices { display: flex; flex-wrap: wrap; gap: var(--space-2); grid-template-columns: none; }
+.page-judge .choices button { min-height: var(--target); flex-direction: row; gap: var(--space-2); font-size: var(--text-m); padding: var(--space-2) var(--space-4); }
+.page-judge .choices button img { width: 28px; height: 28px; }
+[data-theme="slate"] .page-judge .choices button img { background: var(--pic-plate); border-radius: var(--radius-s); padding: 2px; }
+[data-theme="slate"] .page-judge .trail img { filter: var(--art-dim); }
+
+.page-judge .own { display: grid; gap: var(--space-2); }
+.page-judge .own label { font-size: var(--text-s); color: var(--ink-soft); }
+.page-judge .own-row { display: flex; gap: var(--space-2); }
+.page-judge .own-row input { flex: 1; min-width: 0; min-height: 52px; font: inherit; font-size: var(--text-m); padding: 0 var(--space-4);
+  border: var(--border) solid var(--line-strong); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); }
+.page-judge .own-row button { min-height: 52px; padding-inline: var(--space-5); }
+.page-judge .own select, .page-judge .speak-row select { min-height: var(--target); max-width: 100%; font: inherit; font-size: var(--text-s);
+  border: var(--border) solid var(--line-strong); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); padding: 0 var(--space-3); }
+.page-judge details.more { margin: 0; }
+.page-judge details.more > summary { cursor: pointer; font-weight: 600; font-size: var(--text-s); min-height: var(--target); gap: var(--space-2);
+  display: flex; align-items: center; list-style: none; }
+.page-judge details.more > summary::-webkit-details-marker { display: none; }
+.page-judge details.more > summary::before { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px;
+  border: 1px solid var(--line-strong); border-radius: 50%; font-weight: 500; line-height: 1; }
+.page-judge details.more[open] > summary::before { content: "–"; }
+
+.page-judge .examples-lead { margin: 0; font-size: var(--text-s); color: var(--ink-soft); }
+.page-judge .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.page-judge .chips button { border-radius: var(--radius-pill); font-size: var(--text-s); padding-inline: var(--space-4); }
+.page-judge .chips button[aria-pressed="true"] { background: var(--action-soft); border-color: var(--action); font-weight: 600; }
+.page-judge .speak-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.page-judge .speak-row .muted { flex: 1 1 100%; margin: 0; }
+
+/* ---- How it decided: the X-Ray. */
+.page-judge .decided { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-5);
+  box-shadow: var(--shadow-1); min-width: 0; }
+.page-judge .decided h3 { margin: 0; }
+.page-judge .decided { scroll-margin-top: var(--space-2); }
+.page-judge .decided > .muted { margin: var(--space-1) 0 var(--space-3); }
+.page-judge .path { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.page-judge .path li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--space-3); align-items: start;
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-s); border: 1px solid transparent;
+  transition: background-color var(--dur-1), border-color var(--dur-1), color var(--dur-1); }
+.page-judge .rule-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-strong);
+  font-size: var(--text-xs); font-weight: 600; color: var(--ink-soft); background: var(--surface); }
+.page-judge .rule b { display: block; font-weight: 500; line-height: 1.35; }
+.page-judge .rule small { display: block; color: var(--ink-soft); font-size: var(--text-xs); line-height: 1.4; margin-top: 2px; }
+.page-judge .rule small:empty { display: none; }
+.page-judge .path .tag { white-space: nowrap; }
+.page-judge .path li.passed { background: var(--sunk); }
+.page-judge .path li.passed .rule-num { border-color: var(--ink-soft); color: var(--ink); }
+.page-judge .path li.fired { background: var(--now-bg); border-color: var(--now-line); }
+.page-judge .path li.fired .rule-num { background: var(--now-line); border-color: var(--now-line); color: var(--surface); }
+.page-judge .path li.fired .rule b { font-weight: 650; }
+.page-judge .path li.skipped .rule b, .page-judge .path li.off .rule b { color: var(--ink-soft); }
+.page-judge .tag.passed { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.page-judge .tag.fired { background: var(--now-line); color: var(--surface); border-color: transparent; }
+.page-judge .tag.skipped, .page-judge .tag.off { background: transparent; color: var(--ink-soft); border-color: var(--line); }
+.page-judge .verdict-line { margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-s);
+  background: var(--now-bg); color: var(--now-ink); font-weight: 600; font-size: var(--text-m); }
+.page-judge .still-no { color: var(--ink); font-weight: 500; }
+.page-judge .next-step { margin: var(--space-3) 0 0; }
+.page-judge button.link { min-height: var(--target); padding: 0; border: 0; background: none; color: var(--action);
+  font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+
+/* ---- The record: where each word came from. */
+.page-judge .record { margin-top: var(--space-5); }
+.page-judge .record dl { display: grid; gap: var(--space-1) var(--space-5); margin: var(--space-3) 0; }
+@media (min-width: 768px) { .page-judge .record dl { grid-template-columns: minmax(200px, 1fr) 2fr; } }
+.page-judge .record dt { color: var(--ink-soft); font-size: var(--text-s); }
+.page-judge .record dd { margin: 0 0 var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.page-judge .word { padding: 0 6px; border-radius: 6px; background: var(--sunk); }
+.page-judge .word.dropped { text-decoration: line-through; color: var(--ink-soft); }
+.page-judge .word.differs { background: var(--now-bg); color: var(--now-ink); }
+.page-judge .word.kept { background: var(--done-bg); color: var(--done-ink); }
+
+/* ---- Proof strip: four plain lines. */
+.page-judge .proof { list-style: none; padding: 0; margin: var(--space-7) 0 var(--space-5); display: grid; gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.page-judge .proof li { border-top: 2px solid var(--ink); padding-top: var(--space-3); display: grid; gap: var(--space-1); }
+.page-judge .proof b { font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--text-m); }
+.page-judge .proof span { color: var(--ink-soft); font-size: var(--text-s); }
+
+/* ---- Tour summary and the folded "why". */
+.page-judge .tour-summary { scroll-margin-top: var(--space-3); margin: var(--space-5) 0; }
+.page-judge .tour-summary li { margin-bottom: var(--space-3); }
+.page-judge .tour-summary .answer { margin: 2px 0; }
+.page-judge .tour-summary .row, .page-judge .row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.page-judge details.why-fold > summary { font-size: var(--text-m); }
+.page-judge .why { padding-top: var(--space-3); }
+.page-judge .statement { max-width: var(--measure); }
+.page-judge .trail { list-style: none; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.page-judge .trail img { width: 44px; height: 44px; }
+.page-judge .trail h3 { font-size: var(--text-m); margin: var(--space-2) 0 var(--space-1); }
+.page-judge .trail p { font-size: var(--text-s); color: var(--ink-soft); margin: 0; }
+.page-judge .judge-facts { display: grid; gap: var(--space-5); }
+@media (min-width: 900px) { .page-judge .judge-facts { grid-template-columns: 3fr 2fr; } }
+.page-judge .judge-facts .scroll { overflow-x: auto; }
+.page-judge .judge-facts table { border-collapse: collapse; width: 100%; font-size: var(--text-s); }
+.page-judge .judge-facts th, .page-judge .judge-facts td { text-align: left; vertical-align: top; padding: var(--space-2); border-bottom: 1px solid var(--line); }
+.page-judge .limits p { font-size: var(--text-s); }
+
+/* ---- Tour bar: fixed at the bottom; the page reserves its height while it shows. */
+.tour-bar { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 40;
+  width: min(760px, calc(100% - 20px)); background: var(--surface); color: var(--ink);
+  border: var(--border) solid var(--action); border-radius: var(--radius-m); padding: var(--space-2) var(--space-4); box-shadow: var(--shadow-float); }
+.tour-bar p { margin: 2px 0; }
+.tour-bar .tour-line { min-height: 3em; line-height: 1.45; }
+.tour-bar small { color: var(--ink-soft); }
+.tour-bar .row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tour-bar .rail { list-style: none; display: flex; gap: var(--space-1); margin: var(--space-1) 0 var(--space-2); padding: 0; }
+.tour-bar .rail li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--space-1) 2px;
+  border-bottom: 2px solid var(--line); text-align: center; }
+.tour-bar .rail li.done { border-color: var(--done-ink); }
+.tour-bar .rail li.now { border-color: var(--now-line); background: var(--now-bg); }
+/* Line icons, as on "/": without this the paths fill solid black (paper) or vanish (slate). */
+.tour-bar svg.icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tour-bar .rail .name { font-size: var(--text-xs); line-height: 1.2; }
+.tour-bar .rail .tag { min-height: 20px; font-size: var(--text-xs); padding: 0 6px; }
+.tour-bar .rail li.done .tag { display: none; }
+body.touring main { padding-bottom: 280px; }
+@media (max-width: 600px) {
+  .tour-bar .rail { display: none; }
+  .tour-bar .tour-line { min-height: 0; }
+  body.touring main { padding-bottom: 220px; }
+  .tour-bar .row { display: grid; grid-template-columns: 1fr 1fr; }
+  .tour-bar button { padding-inline: var(--space-3); font-size: var(--text-s); }
+  .page-judge .decided, .page-judge .learner-card { padding: var(--space-4); }
+  .page-judge .path li { padding-inline: var(--space-2); gap: var(--space-2); }
+  /* Once a rule decides, the rows it never reached shrink, so the verdict and "Next" fit on one phone screen (Neon chat 3). */
+  .page-judge .path li.skipped { padding-block: 2px; }
+  .page-judge .path li.skipped .rule-num { width: 22px; height: 22px; }
+  .page-judge .own-row button { padding-inline: var(--space-4); }
+}
+
+/* Phones and tablets: the decision list sits right under the box the judge typed in, so the rules light up on screen. */
+@media (max-width: 1023px) {
+  .page-judge .screen { display: contents; }
+  .page-judge .learner-card { order: 1; } .page-judge .own { order: 2; } .page-judge .decided { order: 3; }
+  .page-judge .examples-lead, .page-judge .chips, .page-judge .speak-row, .page-judge #labError { order: 4; }
+  .page-judge .lab { gap: var(--space-4); }
+}
+@media (max-width: 420px) {
+  body.judge .appbar-in { gap: var(--space-2); padding-inline: var(--space-2); }
+  body.judge .bar-button { padding-inline: var(--space-2); }
+  /* The logo stays; the word moves to screen readers so "Parent app" keeps one row. The hero names Ek Kadam. */
+  body.judge .brand { min-width: var(--target); justify-content: center; }
+  body.judge .brand-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* P7 (Neon, Pixel 8): on phones the two hero buttons span the width (thumb reach), and the
+   Sound pill is tighter so it does not crowd the language and Parent app buttons. */
+@media (max-width: 560px) {
+  .page-judge .hero-actions > button.big { flex: 1 1 100%; justify-content: center; }
+  .appbar #sound { padding-inline: var(--space-3); }
+}

@@ -1,0 +1,107 @@
+/* Judge page. Plain by default: the steps are a labelled rail and the decision is a numbered
+   list; the only things that move are the "Now" outline, the decision list after a press, and
+   the voice bar while someone speaks. Values come from tokens.css. */
+.judge main { max-width: var(--page-wide); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3);
+  max-width: var(--page-wide); margin: 0 auto; padding: var(--space-3) var(--space-4); }
+.top nav { gap: var(--space-5); }
+.top nav a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 600; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+.judge .top .sound { min-height: var(--target); }
+
+.hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); box-shadow: var(--shadow-1);
+  padding: var(--space-6); margin: 0 0 var(--space-7); display: grid; gap: var(--space-5); }
+.hero h1 { font-size: var(--text-display); margin: 0; max-width: 24ch; }
+.hero .lead { margin: 0; }
+.hero .row { margin: 0; }
+.hero-note { color: var(--ink-soft); font-size: var(--text-s); margin: 0; }
+.big { font-size: 1.1rem; padding: 12px 24px; }
+
+#try { scroll-margin-top: var(--space-3); }
+#try > h2, .why > h2 { font-size: var(--text-2xl); }
+.lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5);
+  margin-top: var(--space-4); align-items: start; }
+.lab > * { min-width: 0; }
+.screen, .decided { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l);
+  padding: var(--space-5); box-shadow: var(--shadow-1); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-4); }
+.chips button { font-size: .95rem; min-height: var(--target); padding: 5px 13px; border-radius: var(--radius-pill); }
+.chips button[aria-pressed="true"] { background: var(--action); border-color: var(--action); color: var(--on-action); }
+.speak-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: 0 0 var(--space-3); }
+.speak-row select { width: auto; }
+.speak-row .muted { flex: 1 1 180px; line-height: 1.4; }
+.speak-row .voicebar { flex: 1 1 100%; margin: 0; }
+#scenarios { scroll-margin-top: var(--space-3); }
+.verdict-line { background: var(--now-bg); border: 1px solid var(--now-line); color: var(--now-ink); border-radius: var(--radius-s);
+  padding: 10px 14px; font-weight: 600; }
+.screen h3 { margin-top: var(--space-4); }
+.said { margin: 0 0 var(--space-2); color: var(--ink-soft); }
+.screen .panel { min-height: 220px; margin-top: 0; padding: var(--space-4); background: var(--bg); box-shadow: none; }
+.screen .heard { font-size: 1.05rem; padding: 6px 12px; }
+.screen .question { font-size: 1.4rem; }
+.screen .anchor, #childView .note { font-size: 1.12rem; }
+.screen .choices { grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); }
+.screen .choices button { flex-direction: row; font-size: .95rem; padding: 8px 10px; border-radius: var(--radius-s); }
+.screen .choices button img { width: 34px; height: 34px; }
+.answer { font: 600 1.45rem/1.4 var(--font-display); }
+.promise { font-size: var(--text-s); color: var(--ink-soft); }
+.own-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-1); }
+.own-row select { flex: 1 1 100%; width: auto; min-width: 0; }
+.own-row input[type=text] { flex: 1 1 200px; width: auto; min-width: 0; }
+
+/* The decision: numbered rules, checked from top to bottom. */
+.path { list-style: none; margin: var(--space-3) 0 0; padding: 0; counter-reset: rule; }
+.path li { position: relative; padding: 0 0 14px 52px; min-height: 50px; counter-increment: rule; }
+.path li::before { content: counter(rule); position: absolute; left: 0; top: 0; width: 34px; height: 34px; display: grid;
+  place-content: center; border-radius: 50%; border: var(--border) solid var(--line-strong); background: var(--surface);
+  font: 600 var(--text-s)/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.path li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: 2px;
+  border-left: 2px solid var(--line); }
+.path b { display: block; font: 600 1.05rem/1.3 var(--font-display); }
+.path small { display: block; color: var(--ink-soft); font-size: var(--text-s); }
+.path li.passed::before { background: var(--done-bg); border-color: var(--done-bg); color: var(--done-ink); }
+.path li.skipped b, .path li.skipped small { color: var(--ink-soft); font-weight: 400; }
+.path li.fired::before { background: var(--now-bg); border-color: var(--now-line); color: var(--now-ink);
+  box-shadow: 0 0 0 2px var(--now-line); }
+/* After a press the rules light in order, so cause and effect can be followed. */
+.path li.passed::before, .path li.fired::before { animation: check var(--dur-2) var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 140ms); }
+@keyframes check { from { background: var(--surface); border-color: var(--line-strong); color: var(--ink-soft); box-shadow: none; } }
+.path li.fired .verdict { display: inline-block; margin-top: 6px; background: var(--now-bg); color: var(--now-ink);
+  border: 1px solid var(--now-line); border-radius: var(--radius-s); padding: 5px 12px; font-weight: 600; }
+
+.record dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: var(--space-2) 0; }
+.record dt { color: var(--ink-soft); }
+.record dd { margin: 0; overflow-wrap: anywhere; }
+.word { display: inline-block; margin: 0 4px 4px 0; padding: 1px 8px; border-radius: 6px; background: var(--sunk); }
+.record .word.dropped { background: transparent; text-decoration: line-through; color: var(--ink-soft); }
+.record .word.differs { background: var(--now-bg); box-shadow: inset 0 -3px 0 var(--now-line); }
+.record .word.kept { background: var(--done-bg); color: var(--done-ink); font-weight: 600; }
+
+/* Why: one statement, the illustration beside four principles, then the facts. */
+.why { margin-top: var(--space-5); }
+.statement { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); padding: var(--space-6); }
+.statement h3 { font-size: var(--text-xl); }
+.statement p { color: var(--ink-soft); max-width: var(--measure); font-size: var(--text-l); margin-bottom: 0; }
+.together { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); align-items: center;
+  margin: var(--space-7) 0; }
+.together > img { width: 100%; height: auto; border-radius: var(--radius-l); }
+.trail { list-style: none; margin: 0; padding: 0; }
+.trail li { position: relative; padding: 0 0 var(--space-5) 76px; min-height: 80px; }
+.trail li img { position: absolute; left: 0; top: 0; width: 52px; height: 52px; }
+.trail p { margin: 0; }
+.judge-facts { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.judge-facts > * { min-width: 0; margin: 0; }
+.limits { padding-top: var(--space-5); }
+
+@media (max-width: 860px) {
+  #scenarios { flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px var(--space-2); }
+  #scenarios button { flex: none; }
+  .lab, .together, .judge-facts { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding: var(--space-5); }
+}
+@media (max-width: 480px) {
+  .screen, .decided { padding: var(--space-4); }
+  .hero, .statement { padding: var(--space-4); }
+  .record dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "practice-recall",
+  "title": "Skill practice: tell it in your own words",
+  "cards": [
+    {
+      "card_id": "r1",
+      "subject": "Tell it back",
+      "card_mode": "open_expressive",
+      "question_literal": "Riya waited at the bus stop with her umbrella. It was raining hard, so the school bus came late. What happened to the bus, and why?",
+      "ncert_keywords": [
+        "bus",
+        "late",
+        "rain",
+        "der",
+        "baarish",
+        "देर",
+        "बारिश"
+      ],
+      "concept_rubric": {
+        "text": "Any complete, on-topic answer about the bus being late because of the rain. Many phrasings are right.",
+        "required": [
+          [
+            "late",
+            "rain",
+            "raining",
+            "der",
+            "deri",
+            "baarish",
+            "barish",
+            "देर",
+            "बारिश"
+          ]
+        ]
+      },
+      "tap_choices": [
+        {
+          "label": "It came late because of the rain",
+          "icon": "cloud"
+        },
+        {
+          "label": "It came early",
+          "icon": "sun"
+        },
+        {
+          "label": "It was a red bus",
+          "icon": "car"
+        }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": [
+          "bus stop",
+          "umbrella"
+        ],
+        "rung_2_similar_example": "When there is a traffic jam, the auto takes longer to come. Think about the weather in the story.",
+        "rung_3_narrow_choices": [
+          "It came late because of the rain",
+          "It came early"
+        ]
+      },
+      "parent_approved": false
+    },
+    {
+      "card_id": "r2",
+      "subject": "Tell it back",
+      "card_mode": "open_expressive",
+      "question_literal": "Aman's mother was cooking dal. The pressure cooker whistled loudly three times. Aman covered his ears. Why did Aman cover his ears?",
+      "ncert_keywords": [
+        "loud",
+        "whistle",
+        "sound",
+        "noise",
+        "seeti",
+        "awaaz",
+        "सीटी",
+        "आवाज़"
+      ],
+      "concept_rubric": {
+        "text": "Any complete answer linking the covered ears to the loud whistle or sound.",
+        "required": [
+          [
+            "loud",
+            "whistle",
+            "sound",
+            "noise",
+            "hurt",
+            "hurts",
+            "scared",
+            "seeti",
+            "siti",
+            "awaaz",
+            "aawaz",
+            "shor",
+            "tez",
+            "dard",
+            "dar",
+            "सीटी",
+            "आवाज़",
+            "शोर",
+            "तेज़",
+            "दर्द",
+            "डर"
+          ]
+        ]
+      },
+      "tap_choices": [
+        {
+          "label": "The whistle was too loud",
+          "icon": "food"
+        },
+        {
+          "label": "He was hungry",
+          "icon": "home"
+        },
+        {
+          "label": "He was playing a game",
+          "icon": "star"
+        }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": [
+          "pressure cooker",
+          "three times"
+        ],
+        "rung_2_similar_example": "At Diwali, fireworks make a big bang, so some people step inside the house. What happened with the cooker?",
+        "rung_3_narrow_choices": [
+          "The whistle was too loud",
+          "He was hungry"
+        ]
+      },
+      "parent_approved": false
+    },
+    {
+      "card_id": "r3",
+      "subject": "Tell it back",
+      "card_mode": "open_expressive",
+      "question_literal": "Meera put a seed in a pot of soil. She gave it water every day and kept it near the window. After one week, a small green leaf came out. Tell what Meera did, one step at a time.",
+      "ncert_keywords": [
+        "seed",
+        "water",
+        "window",
+        "soil",
+        "beej",
+        "paani",
+        "mitti",
+        "बीज",
+        "पानी",
+        "मिट्टी"
+      ],
+      "concept_rubric": {
+        "text": "Any complete retelling with at least one of Meera's steps (seed in soil, water every day, near the window).",
+        "required": [
+          [
+            "seed",
+            "soil",
+            "water",
+            "window",
+            "sun",
+            "sunlight",
+            "beej",
+            "mitti",
+            "paani",
+            "dhoop",
+            "बीज",
+            "मिट्टी",
+            "पानी",
+            "धूप",
+            "खिड़की",
+            "khidki"
+          ]
+        ]
+      },
+      "tap_choices": [
+        {
+          "label": "She planted a seed and gave it water",
+          "icon": "leaf"
+        },
+        {
+          "label": "She bought a flower",
+          "icon": "star"
+        },
+        {
+          "label": "She painted the pot",
+          "icon": "home"
+        }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": [
+          "Meera",
+          "one week"
+        ],
+        "rung_2_similar_example": "Making tea has steps: first the pan, then the tea leaves, then the milk. What did Meera do first?",
+        "rung_3_narrow_choices": [
+          "She planted a seed and gave it water",
+          "She bought a flower"
+        ]
+      },
+      "parent_approved": false
+    }
+  ],
+  "kind": "skill"
+}

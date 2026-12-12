@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+httpx==0.28.1
+pillow==11.1.0
+pymupdf==1.25.1
+google-cloud-firestore==2.20.0
+google-auth==2.63.3   # r5: Continue with Google (ID token check); also a Firestore dependency
+requests==2.34.2      # google-auth transport for fetching Google's public certificates

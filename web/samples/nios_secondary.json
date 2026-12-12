@@ -1,0 +1,173 @@
+{
+  "id": "nios-secondary",
+  "title": "NIOS Secondary sample for any age (science, rights, money)",
+  "cards": [
+    {
+      "card_id": "q1",
+      "subject": "Science",
+      "question_literal": "Why does a steel spoon become hot when it is left in a cup of hot tea?",
+      "ncert_keywords": [
+        "conduction",
+        "conductor",
+        "heat",
+        "metal"
+      ],
+      "concept_rubric": {
+        "text": "Says that metal carries (conducts) heat from the tea to the handle. Simple Hinglish is fine.",
+        "required": [
+          [
+            "conduct",
+            "conducts",
+            "conductor",
+            "conduction",
+            "heat",
+            "metal",
+            "dhatu",
+            "garmi",
+            "ushma",
+            "ऊष्मा",
+            "गर्मी",
+            "धातु",
+            "चालक"
+          ]
+        ]
+      },
+      "tap_choices": [
+        {
+          "label": "Metal passes heat along"
+        },
+        {
+          "label": "The tea has sugar in it"
+        },
+        {
+          "label": "The spoon is shiny"
+        }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": [
+          "steel spoon",
+          "hot tea"
+        ],
+        "rung_2_similar_example": "A wooden ladle stays cool in the same pot of dal. Think about what the spoon is made of.",
+        "rung_3_narrow_choices": [
+          "Metal passes heat along",
+          "The tea has sugar in it"
+        ]
+      },
+      "parent_approved": true
+    },
+    {
+      "card_id": "q2",
+      "subject": "Social Science",
+      "question_literal": "Name one right that the Constitution of India gives to every citizen.",
+      "ncert_keywords": [
+        "fundamental rights",
+        "equality",
+        "freedom",
+        "education",
+        "vote"
+      ],
+      "concept_rubric": {
+        "text": "Names any fundamental or constitutional right: equality, freedom of speech, religion, education, life, voting.",
+        "required": [
+          [
+            "equality",
+            "equal",
+            "freedom",
+            "free speech",
+            "speech",
+            "religion",
+            "education",
+            "vote",
+            "voting",
+            "life",
+            "liberty",
+            "samanta",
+            "barabari",
+            "azadi",
+            "shiksha",
+            "समानता",
+            "स्वतंत्रता",
+            "शिक्षा",
+            "मतदान"
+          ]
+        ]
+      },
+      "tap_choices": [
+        {
+          "label": "Right to equality"
+        },
+        {
+          "label": "Right to a government job"
+        },
+        {
+          "label": "Right to free electricity"
+        }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": [
+          "right",
+          "Constitution of India",
+          "every citizen"
+        ],
+        "rung_2_similar_example": "A housing society rule may say every family can use the park. The Constitution has rules like that for all people in India.",
+        "rung_3_narrow_choices": [
+          "Right to equality",
+          "Right to a government job"
+        ]
+      },
+      "parent_approved": true
+    },
+    {
+      "card_id": "q3",
+      "subject": "Maths",
+      "question_literal": "A shirt costs 500 rupees and is sold at a 10 percent discount. How much do you pay?",
+      "ncert_keywords": [
+        "discount",
+        "percent",
+        "price"
+      ],
+      "concept_rubric": {
+        "text": "Says a price; 450 rupees is correct. Any amount is a finished attempt.",
+        "required": [
+          [
+            "450",
+            "four hundred fifty",
+            "four hundred and fifty",
+            "char sau pachas",
+            "char sau pachaas",
+            "चार सौ पचास",
+            "४५०"
+          ]
+        ]
+      },
+      "tap_choices": [
+        {
+          "label": "450 rupees",
+          "icon": "number"
+        },
+        {
+          "label": "490 rupees",
+          "icon": "number"
+        },
+        {
+          "label": "510 rupees",
+          "icon": "number"
+        }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": [
+          "500 rupees",
+          "10 percent",
+          "How much do you pay"
+        ],
+        "rung_2_similar_example": "A 200 rupee bag at 10 percent off: 10 percent of 200 is 20, so you pay 180.",
+        "rung_3_narrow_choices": [
+          "450 rupees",
+          "510 rupees"
+        ]
+      },
+      "parent_approved": true
+    }
+  ]
+}

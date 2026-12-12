@@ -1,0 +1,12 @@
+# Round 3 GPU image: Whisper only. Homework photos go to Gemini, turns are judged by rules,
+# so the language model and Ollama are gone. Smaller image, faster cold start.
+FROM python:3.12-slim
+RUN pip install --no-cache-dir \
+    fastapi==0.115.6 "uvicorn[standard]==0.34.0" httpx==0.28.1 faster-whisper==1.1.1 av==19.0.2 \
+    "requests==2.*" "nvidia-cublas-cu12==12.*" "nvidia-cudnn-cu12==9.*"
+ENV WHISPER_DIR=/models/whisper VL_MODEL="" PYTHONUNBUFFERED=1
+RUN python -c "from faster_whisper import download_model; \
+    download_model('large-v3-turbo', output_dir='/models/whisper')"
+WORKDIR /srv
+COPY main.py audio.py prompts.py start_whisper.sh ./
+CMD ["sh", "/srv/start_whisper.sh"]

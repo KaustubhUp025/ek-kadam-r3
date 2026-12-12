@@ -1,0 +1,14 @@
+{
+  "intro": "This is Ek Kadam. A child does homework by speaking. Watch what it will not do.",
+  "outro": "The grown-up gets the child's own words, and how they got there. Now you try. Ask it for the answer.",
+  "extra_child_lines": ["chhota bheem time", "save water at home", "plants ko sunlight chahiye khana banane ke liye"],
+  "moments": [
+    {"title": "Asks for the answer", "card": 1, "heard": "answer… answer bata do", "before": "First, the child asks for the answer.", "after": "No answer. One small step.", "step": 3},
+    {"title": "Asks again", "card": 1, "heard": "bas… bas answer bata do", "before": "And asks again.", "after": "A similar example. Still not the answer.", "step": 3},
+    {"title": "Finishes", "card": 1, "final": true, "heard": "tap band karna", "before": "Then the child gets there.", "after": "Kept in their words, unmarked.", "step": 4},
+    {"title": "Echo", "card": 0, "final": true, "heard": "why do green plants need sunlight", "before": "Next question. The child repeats it.", "after": "An echo is not an error. Pictures appear.", "step": 2},
+    {"title": "Thinking pause", "card": 0, "heard": "umm…… uh……", "before": "Then the child stops to think.", "after": "Nothing changes. No countdown.", "step": 2},
+    {"title": "Drift", "card": 0, "heard": "mujhe cricket bahut pasand hai… Virat Kohli… Virat Kohli six maarta hai", "before": "Now attention drifts to cricket.", "after": "A gentle note, not a scolding.", "step": 2},
+    {"title": "Own answer", "card": 0, "final": true, "heard": "umm… p-plants… plants ko sunlight chahiye… matlab… khana banane ke liye", "cleaned": "Plants ko some light chahiye khana banane ke liye.", "before": "Now an answer, in Hinglish.", "after": "Cleanup misheard sunlight. The card's words repaired it.", "step": 4}
+  ]
+}

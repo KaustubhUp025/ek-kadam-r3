@@ -1,0 +1,18 @@
+# docker compose up --build   then open http://localhost:8080
+# No keys and no model downloads are needed.
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Optional: point at your own deployment of brain/ to enable the AI features.
+      BRAIN_URL: ${BRAIN_URL:-}
+      ACCESS_CODE: ${ACCESS_CODE:-}
+      BRAIN_ENABLED: ${BRAIN_ENABLED:-1}
+      BRAIN_TURN_TIMEOUT: ${BRAIN_TURN_TIMEOUT:-6}
+      RATE_PER_MINUTE: ${RATE_PER_MINUTE:-60}
+      DAILY_AI_CALLS: ${DAILY_AI_CALLS:-1500}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      # Set UI=react to serve the React frontend (the build the live site runs).
+      UI: ${UI:-}

@@ -1,0 +1,224 @@
+{
+  "id": "practice-help",
+  "title": "Skill practice: asking for help in your own words",
+  "cards": [
+    {
+      "card_id": "h1",
+      "subject": "Everyday talk",
+      "card_mode": "rubric",
+      "question_literal": "Your teacher spoke, but the words were not clear to you. What can you say to your teacher?",
+      "ncert_keywords": [
+        "teacher",
+        "hear",
+        "again"
+      ],
+      "concept_rubric": {
+        "text": "Learner asks the teacher to repeat, in any words (English, Hindi or Hinglish).",
+        "required": [
+          [
+            "again",
+            "repeat",
+            "once more",
+            "slowly",
+            "louder",
+            "clearly",
+            "didn't hear",
+            "did not hear",
+            "couldn't hear",
+            "could not hear",
+            "say it",
+            "pardon",
+            "phir se",
+            "fir se",
+            "dobara",
+            "dubara",
+            "ek baar aur",
+            "dheere",
+            "dhire",
+            "zor se",
+            "jor se",
+            "suna nahi",
+            "nahi suna",
+            "फिर से",
+            "दोबारा",
+            "एक बार और",
+            "धीरे",
+            "ज़ोर से",
+            "सुना नहीं",
+            "नहीं सुना"
+          ]
+        ]
+      },
+      "tap_choices": [
+        {
+          "label": "Please say it again",
+          "icon": "person"
+        },
+        {
+          "label": "Look at the board",
+          "icon": "book"
+        },
+        {
+          "label": "Open your notebook",
+          "icon": "book"
+        }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": [
+          "teacher spoke",
+          "not clear"
+        ],
+        "rung_2_similar_example": "If you miss a line in a video on the phone, you tap back to listen to it. You can ask a person for that too.",
+        "rung_3_narrow_choices": [
+          "Please say it again",
+          "Look at the board"
+        ]
+      },
+      "parent_approved": false
+    },
+    {
+      "card_id": "h2",
+      "subject": "Everyday talk",
+      "card_mode": "rubric",
+      "question_literal": "There is a word in your book that you do not understand. What can you ask?",
+      "ncert_keywords": [
+        "word",
+        "book",
+        "understand"
+      ],
+      "concept_rubric": {
+        "text": "Learner asks what the word means or asks someone to explain it.",
+        "required": [
+          [
+            "mean",
+            "meaning",
+            "what is",
+            "what does",
+            "explain",
+            "help with",
+            "tell me what",
+            "matlab",
+            "kya hai",
+            "arth",
+            "samjhao",
+            "samjha do",
+            "iska batao",
+            "ye batao",
+            "yeh batao",
+            "मतलब",
+            "क्या है",
+            "अर्थ",
+            "समझाओ",
+            "समझा दो",
+            "यह बताओ"
+          ]
+        ]
+      },
+      "tap_choices": [
+        {
+          "label": "What does this word mean?",
+          "icon": "book"
+        },
+        {
+          "label": "Turn to the next page",
+          "icon": "star"
+        },
+        {
+          "label": "Close the book",
+          "icon": "book"
+        }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": [
+          "a word",
+          "your book"
+        ],
+        "rung_2_similar_example": "If a shopkeeper uses a word you do not know, you can ask about it. You can do the same with a book.",
+        "rung_3_narrow_choices": [
+          "What does this word mean?",
+          "Turn to the next page"
+        ]
+      },
+      "parent_approved": false
+    },
+    {
+      "card_id": "h3",
+      "subject": "Everyday talk",
+      "card_mode": "rubric",
+      "question_literal": "The classroom is very loud and the noise hurts your ears. What can you tell your teacher?",
+      "ncert_keywords": [
+        "loud",
+        "noise",
+        "ears",
+        "break"
+      ],
+      "concept_rubric": {
+        "text": "Learner names the noise or asks for a break or a quiet place, in any words.",
+        "required": [
+          [
+            "loud",
+            "noisy",
+            "noise",
+            "break",
+            "quiet",
+            "outside",
+            "step out",
+            "go out",
+            "headphones",
+            "earplugs",
+            "earmuffs",
+            "too much",
+            "lower",
+            "turn down",
+            "shor",
+            "awaaz",
+            "aawaz",
+            "kaan",
+            "bahar",
+            "chup",
+            "shaant",
+            "shant",
+            "dheema",
+            "dhima",
+            "thoda ruk",
+            "शोर",
+            "आवाज़",
+            "कान",
+            "बाहर",
+            "चुप",
+            "शांत",
+            "धीमा",
+            "ब्रेक"
+          ]
+        ]
+      },
+      "tap_choices": [
+        {
+          "label": "It is too loud. Can I take a break?",
+          "icon": "person"
+        },
+        {
+          "label": "Look at the clock",
+          "icon": "number"
+        },
+        {
+          "label": "Check your bag",
+          "icon": "home"
+        }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": [
+          "classroom",
+          "your teacher"
+        ],
+        "rung_2_similar_example": "When the TV volume is too high at home, you can ask someone to make it softer. You can use words with your teacher too.",
+        "rung_3_narrow_choices": [
+          "It is too loud. Can I take a break?",
+          "Look at the clock"
+        ]
+      },
+      "parent_approved": false
+    }
+  ],
+  "kind": "skill"
+}

@@ -1,0 +1,95 @@
+/* /sheet in Kagaz Desk (P4): the learner's words on a ruled notebook page to copy down, then the adults' notes.
+   Tokens only. The margin line is the notebook's own (adult surface, DESIGN.md), inset on the paper, not a box edge. */
+
+main.page-sheet { max-width: var(--page-narrow); }
+.page-sheet .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3); }
+
+/* ---- The notebook page: lines 44 px apart (a tick label is a full 44 px target); each answer line sits on one. */
+.page-sheet .notebook-page { --line-h: var(--target); position: relative; padding: var(--space-5) var(--space-5) var(--space-6) var(--space-8);
+  background: repeating-linear-gradient(var(--surface) 0 calc(var(--line-h) - 1px), var(--rule) calc(var(--line-h) - 1px) var(--line-h));
+  background-position: 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-m); box-shadow: var(--shadow-1); }
+.page-sheet .notebook-page::before { content: ""; position: absolute; top: 0; bottom: 0; left: 52px; width: 2px; background: var(--margin); }
+.page-sheet .notebook-page h1 { font-size: var(--text-display); margin: 0 0 var(--space-3); line-height: 1.15; background: var(--surface);
+  display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* S-C: the log's sub-line sits on the paper like the h1 (masks the ruling). */
+.page-sheet .copy-lead { margin: var(--space-3) 0 0; max-width: 60ch; color: var(--ink-soft); font-size: var(--text-m); }
+.page-sheet .copy-lead { width: fit-content; background: var(--surface); }
+.page-sheet .notebook { margin-top: var(--space-4); }
+.page-sheet .copy-item { padding-bottom: var(--space-2); }
+/* The question is small and grey; a wrapped one stays tight inside one ruled band (Neon P4). */
+.page-sheet .notebook h2 { font-family: var(--font-body); font-weight: 500; font-size: var(--text-s); color: var(--ink-soft);
+  line-height: 1.3; min-height: var(--line-h); display: flex; align-items: flex-end; padding-bottom: 6px; margin: 0; }
+.page-sheet .notebook p { font: 500 var(--text-xl)/var(--line-h) var(--font-body); margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.page-sheet .notebook p.not-finished { font: 400 var(--text-s)/var(--line-h) var(--font-body); color: var(--ink-soft); }
+.page-sheet .copied { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--line-h); padding: 0 var(--space-3) 0 var(--space-2);
+  margin: 2px 0 0; font-size: var(--text-s); color: var(--ink-soft); background: var(--surface); border-radius: var(--radius-pill); cursor: pointer; }
+.page-sheet .copied input { width: 22px; height: 22px; margin: 0; }
+.page-sheet .copied:has(input:checked) { background: var(--done-bg); color: var(--done-ink); font-weight: 600; }
+
+/* ---- Notes for adults */
+.page-sheet .sheet-notes { margin-top: var(--space-5); }
+.page-sheet .sheet-notes > h2 { margin-bottom: var(--space-1); }
+.page-sheet .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
+.page-sheet .tile { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-s); background: var(--sunk); border: 1px solid var(--line);
+  display: flex; flex-direction: column; }
+.page-sheet .tile.done { background: var(--done-bg); color: var(--done-ink); }
+.page-sheet .tile.now { background: var(--now-bg); color: var(--now-ink); }
+.page-sheet .tile dt { font-size: var(--text-s); }
+.page-sheet .tile dd { margin: auto 0 0; padding-top: 2px; font: 600 var(--text-2xl)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.page-sheet .scroll { overflow-x: auto; margin: var(--space-3) 0 var(--space-5); }
+.page-sheet details.a5-more { margin: 0; }
+.page-sheet details.a5-more > summary { cursor: pointer; font-weight: 600; font-size: var(--text-s); min-height: var(--target);
+  display: flex; align-items: center; gap: var(--space-2); list-style: none; }
+.page-sheet details.a5-more > summary::-webkit-details-marker { display: none; }
+.page-sheet details.a5-more > summary::before { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px;
+  border: 1px solid var(--line-strong); border-radius: 50%; font-weight: 500; line-height: 1; }
+.page-sheet details.a5-more[open] > summary::before { content: "–"; }
+.page-sheet details.by-question .scroll { margin: var(--space-2) 0 0; }
+.page-sheet table { border-collapse: collapse; width: 100%; font-size: var(--text-s); font-variant-numeric: tabular-nums; }
+.page-sheet th, .page-sheet td { border-bottom: 1px solid var(--line); padding: var(--space-2) 10px; text-align: left; vertical-align: top; }
+.page-sheet th { font-weight: 600; color: var(--ink-soft); background: var(--sunk); }
+
+.page-sheet #notesBox { margin: 0; }
+.page-sheet #notes { width: 100%; font: inherit; padding: var(--space-3); border: var(--border) solid var(--line-strong); border-radius: var(--radius-s);
+  background: var(--surface); color: var(--ink); resize: vertical; }
+.page-sheet .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-2) 0; }
+.page-sheet #notesState { font-size: var(--text-s); color: var(--ink-soft); }
+.page-sheet #diffs p { font-size: var(--text-s); }
+.page-sheet .cleanup-title { border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.page-sheet .sheet-actions { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+/* Delete sits away from Copy (Neon P4): far right on wide screens, its own row with space above on phones. */
+.page-sheet .sheet-actions #clear { margin-left: auto; }
+.page-sheet #copyStatus:empty { display: none; }
+/* r5 A5: Delete this session is a plain stone button with its 10 s Undo (no caution colour). */
+.page-sheet .undo-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: var(--space-3) 0 0; }
+.printonly { display: none; }
+
+@media (max-width: 600px) {
+  .page-sheet .notebook-page { padding: var(--space-4) var(--space-3) var(--space-5) 44px; }
+  .page-sheet .notebook-page::before { left: 30px; }
+  .page-sheet .notebook p { font-size: var(--text-l); }
+  .page-sheet .tiles { gap: var(--space-2); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-sheet .tile { padding: var(--space-2) var(--space-3); }
+  .page-sheet .tile dd { font-size: var(--text-xl); }
+  /* The table becomes a stack of small cards: label on the left, value on the right. */
+  .page-sheet .scroll { overflow: visible; }
+  .page-sheet .scroll table, .page-sheet .scroll tbody, .page-sheet .scroll tr, .page-sheet .scroll td { display: block; width: 100%; }
+  .page-sheet .scroll tr:first-child { display: none; }
+  .page-sheet .scroll tr { border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface); margin-bottom: var(--space-2); padding: var(--space-1) 0; }
+  .page-sheet .scroll td { display: flex; justify-content: space-between; gap: var(--space-3); border: 0; padding: var(--space-1) var(--space-3); }
+  .page-sheet .scroll td::before { content: attr(data-label); color: var(--ink-soft); font-size: var(--text-s); }
+  .page-sheet .sheet-actions button { flex: 1 1 100%; }
+  .page-sheet .sheet-actions #clear { margin: var(--space-4) 0 0; }
+  .page-sheet .scroll td[data-zero] { display: none; }
+}
+
+@media print {
+  .appbar, .noprint { display: none !important; }
+  .printonly { display: block; }
+  body { background: var(--surface); }
+  main.page-sheet { padding: 0; max-width: none; }
+  .page-sheet .notebook-page, .page-sheet .panel { box-shadow: none; border: 0; }
+  .page-sheet .tiles, .page-sheet .copy-item { break-inside: avoid; }
+  .page-sheet details.a5-more > summary { display: none; }
+  .page-sheet details.by-question::details-content { content-visibility: visible; display: block; }
+}

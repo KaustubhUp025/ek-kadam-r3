@@ -1,0 +1,74 @@
+/* /educator in Kagaz Desk (P5): a calm report for a parent or teacher. Status is a tint plus a word; tokens only. */
+main.page-educator { max-width: var(--page-narrow); }
+.page-educator .edu-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-3);
+  margin: var(--space-3) 0 var(--space-5); }
+.page-educator #eduTitle { font-size: var(--text-display); margin: 0 0 var(--space-2); }
+.page-educator .ribbon { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; padding: 6px 14px; min-height: 36px;
+  border-radius: var(--radius-pill); background: var(--sunk); color: var(--ink); font-size: var(--text-s); }
+.page-educator .ribbon:empty { display: none; }
+.page-educator .ribbon.parent { background: var(--done-bg); color: var(--done-ink); }
+.page-educator .ribbon.look { background: var(--now-bg); color: var(--now-ink); }
+.page-educator #eduBody { display: grid; gap: var(--space-5); }
+/* With no tweaks to suggest, the page opens on what was seen, not on an empty panel. */
+.page-educator #eduBody > .panel.later { order: 1; }
+.page-educator #eduBody > section:last-child { order: 2; }
+.page-educator .panel h2 { margin-bottom: var(--space-3); }
+.page-educator .panel h3 { font-size: var(--text-m); margin: var(--space-5) 0 var(--space-2); }
+
+/* Changes to consider: each one a quiet card; the approve button only for the parent. */
+.page-educator #suggestions { display: grid; gap: var(--space-3); }
+.page-educator .suggestion { padding: var(--space-4); border-radius: var(--radius-s); background: var(--now-bg); }
+.page-educator .suggestion p { margin: 0 0 var(--space-2); }
+.page-educator .suggestion .why { font-weight: 500; }
+.page-educator .change-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-s); }
+.page-educator .change-line .what { color: var(--ink-soft); }
+.page-educator .change-line .from { text-decoration: line-through; color: var(--ink-soft); }
+.page-educator .change-line .to { font-weight: 600; color: var(--now-ink); }
+.page-educator .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.page-educator .lock { display: inline-flex; align-items: center; gap: var(--space-2); }
+.page-educator #changes { margin: 0; padding-left: var(--space-5); }
+.page-educator #changes li { margin: var(--space-1) 0; }
+
+/* How the learner works: five plain counts. */
+.page-educator .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); margin: var(--space-3) 0 0; }
+.page-educator .fact { padding: var(--space-3) var(--space-4); border-radius: var(--radius-s); background: var(--sunk); }
+.page-educator .fact dt { font-size: var(--text-s); color: var(--ink-soft); }
+.page-educator .fact dd { margin: 2px 0 0; font-weight: 600; font-size: var(--text-l); font-variant-numeric: tabular-nums; }
+.page-educator .settings-now { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; font-size: var(--text-s); }
+.page-educator .settings-now div { display: flex; gap: var(--space-2); }
+.page-educator .settings-now dt { color: var(--ink-soft); }
+.page-educator .settings-now dt::after { content: ":"; }
+.page-educator .settings-now dd { margin: 0; font-weight: 600; }
+.page-educator .scroll { overflow-x: auto; }
+.page-educator table { border-collapse: collapse; width: 100%; font-size: var(--text-s); font-variant-numeric: tabular-nums; }
+.page-educator th, .page-educator td { border-bottom: 1px solid var(--line); padding: var(--space-2) 10px; text-align: left; }
+.page-educator th { font-weight: 600; color: var(--ink-soft); background: var(--sunk); }
+
+/* Sessions: one folded line each. */
+.page-educator #sessions { display: grid; gap: var(--space-2); }
+.page-educator details.session { border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface); }
+.page-educator details.session > summary { cursor: pointer; min-height: var(--target); display: flex; align-items: center;
+  gap: var(--space-3); padding: var(--space-2) var(--space-4); font-size: var(--text-s); font-weight: 500; list-style: none; }
+.page-educator details.session > summary::-webkit-details-marker { display: none; }
+/* The same open/close mark as the folds on /judge and /sheet. */
+.page-educator details.session > summary::before { content: "+"; flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px;
+  border: 1px solid var(--line-strong); border-radius: 50%; font-weight: 500; line-height: 1; }
+.page-educator details.session[open] > summary::before { content: "–"; }
+.page-educator details.session[open] > summary { border-bottom: 1px solid var(--line); }
+.page-educator details.session > :not(summary) { margin-inline: var(--space-4); }
+.page-educator details.session ol { padding-left: var(--space-5); margin-bottom: var(--space-4); }
+.page-educator details.session li { margin: var(--space-2) 0; }
+.page-educator details.session h4 { margin: var(--space-3) var(--space-4) var(--space-1); font-size: var(--text-s); color: var(--ink-soft); }
+.page-educator .notes { padding: var(--space-3); border-radius: var(--radius-s); background: var(--sunk); font-size: var(--text-s); margin-top: var(--space-3); }
+.page-educator .level { display: inline-block; padding: 0 var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-xs); background: var(--sunk); }
+.page-educator .level.independent { background: var(--done-bg); color: var(--done-ink); }
+.page-educator .level.withHint, .page-educator .level.prompted { background: var(--now-bg); color: var(--now-ink); }
+
+@media (max-width: 600px) {
+  .page-educator .scroll { overflow: visible; }
+  .page-educator .scroll table, .page-educator .scroll tbody, .page-educator .scroll tr, .page-educator .scroll td { display: block; width: 100%; }
+  .page-educator .scroll tr:first-child { display: none; }
+  .page-educator .scroll tr { border: 1px solid var(--line); border-radius: var(--radius-s); margin-bottom: var(--space-2); padding: var(--space-1) 0; }
+  .page-educator .scroll td { display: flex; justify-content: space-between; gap: var(--space-3); border: 0; padding: var(--space-1) var(--space-3); }
+  .page-educator .scroll td::before { content: attr(data-label); color: var(--ink-soft); }
+}

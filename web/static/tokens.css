@@ -1,0 +1,69 @@
+/* Ek Kadam design tokens: "Kagaz & Slate" (see DESIGN.md). The only place raw values live.
+   Warm notebook paper, one pine action colour, ochre for "now", eucalyptus for "done".
+   Adult pages get an editorial serif for headings; the learner screen stays in Lexend only.
+   Nothing moves by itself. */
+@font-face { font-family: "Lexend"; font-weight: 300 700; font-display: swap; src: url(assets/fonts/lexend-latin-variable.woff2) format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 300 700; font-display: swap; size-adjust: 105%;
+  src: url(assets/fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: "Fraunces"; font-weight: 400 700; font-display: swap; src: url(assets/fonts/fraunces-latin-variable.woff2) format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 500 700; font-display: swap;
+  src: url(assets/fonts/noto-serif-devanagari-variable.woff2) format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A8E0-A8FF; }
+
+:root {
+  /* Paper and ink */
+  --bg: #f8f6f1;          /* unbleached paper */
+  --surface: #ffffff;
+  --sunk: #efece4;        /* tinted passive panel */
+  --ink: #1c2421;
+  --ink-soft: #525c57;    /* 6.6:1 on paper */
+  --line: #dfdbd0;        /* hairline, decorative */
+  --line-strong: #8a877d; /* control borders, 3.4:1 on paper */
+
+  /* One action colour */
+  --action: #1f5c4d; --action-deep: #17473b; --action-soft: #e4eeea; --on-action: #ffffff;
+
+  /* State is always colour plus a word */
+  --done-bg: #e7f2ec; --done-ink: #256147;
+  --now-bg: #fbf3e4;  --now-ink: #7a4a10; --now-line: #ad7a26;
+  --note-bg: #fbf3e4;
+  --caution-ink: #9e3b2b; /* parent-only, for actions that delete; never on the learner screen */
+
+  /* Signature: the notebook margin line */
+  --margin: #cfae7a; --rule: #ece8df;
+
+  /* Focus: one visible ring everywhere */
+  --focus: #1f5c4d;
+
+  /* Type. Adult pages: Fraunces headings (Noto Serif Devanagari for Hindi). Learner: Lexend only. */
+  --font-display: "Fraunces", Georgia, "Noto Serif", serif;
+  --font-body: "Lexend", "Segoe UI", system-ui, "Noto Sans", sans-serif;
+  --weight-heading: 560;
+  --text-xs: .8125rem; --text-s: .9375rem; --text-m: 1.0625rem; --text-l: 1.25rem; --text-xl: 1.55rem; --text-2xl: 2rem;
+  --text-display: clamp(2rem, 3.8vw, 2.9rem);
+
+  /* Spacing (4px base) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --space-7: 48px; --space-8: 72px;
+
+  /* Size and grid */
+  --target: 44px; --target-learner: 48px; --page-narrow: 920px; --page-wide: 1160px; --measure: 66ch;
+
+  /* Shape */
+  --radius-s: 10px; --radius-m: 14px; --radius-l: 18px; --radius-pill: 999px; --border: 1.5px;
+
+  /* Depth: one barely-there shadow for surfaces on the page */
+  --scrim: rgb(28 36 33 / .32); --shadow-sheet: -12px 0 40px -20px rgb(28 36 33 / .35);
+  --shadow-1: 0 1px 2px rgb(28 36 33 / .04), 0 8px 24px -14px rgb(28 36 33 / .14);
+
+  /* Motion: only after an action or while someone speaks; 0 under Freeze motion */
+  --dur-1: 120ms; --dur-2: 150ms; --dur-3: 250ms;
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+}
+
+/* The learner screen: one sans family, slightly larger targets. */
+body.learner { --font-display: var(--font-body); --weight-heading: 600; --target: var(--target-learner); }
+/* 16+ Independent mode: the same palette, a little more grown-up. */
+body.learner[data-learner-mode="adult"] { --radius-m: 10px; --radius-l: 12px; }
+
+/* Learner card: a warm index card (Neon build review 3). */
+body.learner { --surface: #fffdf9; --line: #e6dfd1; }

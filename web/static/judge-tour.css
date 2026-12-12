@@ -1,0 +1,32 @@
+/* Tour controls and folded extras. Values come from tokens.css. */
+.tour-bar { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 40;
+  width: min(760px, calc(100% - 20px)); background: var(--surface); color: var(--ink);
+  border: var(--border) solid var(--action); border-radius: var(--radius-m); padding: 10px 14px; box-shadow: var(--shadow-1); }
+.tour-bar p { margin: 2px 0; }
+.tour-bar .tour-line { min-height: 3em; line-height: 1.45; }
+.tour-bar small { color: var(--ink-soft); }
+.tour-bar .row { gap: 8px; }
+.tour-bar button { min-height: var(--target); padding: 4px 14px; }
+.tour-bar .rail { gap: 6px; margin: 6px 0 8px; }
+.tour-bar .rail > li { padding: 4px 2px; gap: 0; border-width: 1px; }
+.tour-bar .rail > li svg.icon { width: 20px; height: 20px; }
+.tour-bar .rail > li .name { font-size: .8125rem; }
+.tour-bar .rail > li .num, .tour-bar .rail > li .tag { display: none; }
+.tour-bar .rail > li.now .tag { display: inline-block; }
+body.touring { padding-bottom: 260px; }
+
+.tour-summary { scroll-margin-top: 12px; }
+.tour-summary li { margin-bottom: 10px; }
+.tour-summary .answer { margin: 2px 0; }
+.sound { display: inline-flex; gap: 6px; align-items: center; margin: 0; }
+.sound input { width: auto; }
+details.more { margin: 12px 0; }
+details.more > summary { cursor: pointer; font-weight: 600; padding: 8px 0; min-height: var(--target); }
+.screen .choices button { cursor: pointer; }
+@media (max-width: 860px) { .judge #scenarios { flex-wrap: wrap; overflow: visible; } }
+@media (max-width: 600px) {
+  .tour-bar .rail { display: none; }
+  .tour-bar .tour-line { min-height: 0; }
+  body.touring { padding-bottom: 200px; }
+  .tour-bar button { padding: 4px 10px; font-size: var(--text-s); }
+}

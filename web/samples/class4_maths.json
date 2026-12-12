@@ -1,0 +1,69 @@
+{
+  "id": "class4-maths",
+  "title": "Class 4 Maths sample (rows, money, shapes)",
+  "cards": [
+    {
+      "card_id": "q1",
+      "subject": "Maths",
+      "question_literal": "A basket has 4 rows of 6 mangoes. How many mangoes are there?",
+      "ncert_keywords": ["rows", "mangoes", "multiply", "total"],
+      "concept_rubric": {
+        "text": "Says a total; 24 is correct. Any number is a finished attempt.",
+        "required": [["24", "twenty four", "chaubis", "chaubees", "चौबीस", "२४"]]
+      },
+      "tap_choices": [
+        { "label": "10", "icon": "number" },
+        { "label": "24", "icon": "number" },
+        { "label": "46", "icon": "number" }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": ["4 rows", "6 mangoes", "How many"],
+        "rung_2_similar_example": "2 rows of 3 laddoos: count 3, then 3 more. That makes 6 laddoos.",
+        "rung_3_narrow_choices": ["10", "24"]
+      },
+      "parent_approved": true
+    },
+    {
+      "card_id": "q2",
+      "subject": "Maths",
+      "question_literal": "Riya has 50 rupees and buys a pencil for 10 rupees. How much money is left?",
+      "ncert_keywords": ["rupees", "money", "left", "pencil"],
+      "concept_rubric": {
+        "text": "Says the money left; 40 is correct.",
+        "required": [["40", "forty", "chalis", "chaalis", "चालीस", "४०"]]
+      },
+      "tap_choices": [
+        { "label": "40 rupees", "icon": "number" },
+        { "label": "60 rupees", "icon": "number" },
+        { "label": "10 rupees", "icon": "number" }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": ["50 rupees", "10 rupees", "left"],
+        "rung_2_similar_example": "You have 5 toffees and give away 1. Count what stays in your hand.",
+        "rung_3_narrow_choices": ["40 rupees", "60 rupees"]
+      },
+      "parent_approved": true
+    },
+    {
+      "card_id": "q3",
+      "subject": "Maths",
+      "question_literal": "How many sides does a triangle have?",
+      "ncert_keywords": ["triangle", "sides", "shape"],
+      "concept_rubric": {
+        "text": "Says a number; 3 is correct.",
+        "required": [["3", "three", "teen", "तीन", "३"]]
+      },
+      "tap_choices": [
+        { "label": "3", "icon": "number" },
+        { "label": "4", "icon": "number" },
+        { "label": "5", "icon": "number" }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": ["sides", "triangle"],
+        "rung_2_similar_example": "A square has 4 sides. Draw a triangle with your finger and count each line.",
+        "rung_3_narrow_choices": ["3", "4"]
+      },
+      "parent_approved": true
+    }
+  ]
+}

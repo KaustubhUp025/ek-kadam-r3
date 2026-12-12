@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ek Kadam · Session</title>
+  <link rel="icon" href="/static/assets/art/logo.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#f8f6f1">
+  <link rel="apple-touch-icon" href="/static/assets/icons/apple-touch-180.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="appbar noprint">
+  <div class="appbar-in">
+    <a class="brand" href="/"><img src="/static/assets/art/logo.svg" alt="">Ek Kadam</a>
+    <span class="appbar-gap"></span>
+    <a class="button quiet" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span data-i18n="sheet.setup">Parent setup</span></a>
+    <button type="button" class="quiet" id="print" data-i18n="sheet.print">Print</button>
+  </div>
+</header>
+<main>
+  <section class="panel ruled notebook-panel">
+    <h1 data-i18n="sheet.copyTitle">Copy into your notebook</h1>
+    <div class="notebook" id="notebook"></div>
+  </section>
+  <section class="panel">
+    <h2 data-i18n="sheet.notesTitle">Session notes for parent or therapist</h2>
+    <p class="lead" id="headline"></p>
+    <dl class="tiles" id="tiles"></dl>
+    <p class="muted" data-i18n="sheet.notAssessment">A record of how the learner worked. It is not an assessment or diagnosis.</p>
+    <p id="totals"></p>
+    <div class="scroll"><table id="table"></table></div>
+    <section id="notesBox" aria-labelledby="notesTitle">
+      <h2 id="notesTitle" data-i18n="sheet.teacherNotes">Notes for the teacher</h2>
+      <p class="muted noprint" id="notesHow"></p>
+      <textarea id="notes" class="noprint" rows="4" data-i18n-placeholder="sheet.notesPlaceholder"
+        placeholder="Did question 2 alone. Got tired after question 3, took a break."></textarea>
+      <div class="row noprint">
+        <button type="button" id="speakNotes" class="speak-field" data-i18n="parent.speakField">🎙 Speak with Wispr Flow</button>
+        <button type="button" id="saveNotes" data-i18n="sheet.saveNotes">Save notes</button>
+        <span id="notesState" role="status"></span>
+      </div>
+      <p id="notesPrint" class="printonly"></p>
+    </section>
+    <h2 data-i18n="sheet.cleanup">What cleanup changed</h2>
+    <div id="diffs"></div>
+    <div class="row noprint">
+      <button type="button" class="primary" id="copy" data-i18n="sheet.copy">Copy summary for WhatsApp</button>
+      <button type="button" id="clear" data-i18n="sheet.delete">Delete this session</button>
+    </div>
+    <p class="muted noprint" data-i18n="sheet.shareCue">Once shared to WhatsApp or printed, the notes stay there; deleting here does not remove them.</p>
+    <p id="copyStatus" role="status"></p>
+    <p class="muted noprint" id="onlineState" role="status"></p>
+  </section>
+</main>
+<script src="/static/js/state.js"></script>
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/wispr.js"></script>
+<script src="/static/js/account.js"></script>
+<script src="/static/js/sheet.js"></script>
+</body>
+</html>

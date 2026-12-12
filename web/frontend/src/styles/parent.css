@@ -1,0 +1,232 @@
+/* "/", parent setup (S2.3). Ported from web/static/styles.css (r3/ui) onto the tokens.
+   Neon's S2.3 picks: consent sits in Step 3, and the start buttons sit inline at its end. */
+
+.parent { display: grid; gap: var(--space-5); }
+.parent .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.parent h2 { font-family: var(--font-display); font-weight: var(--weight-heading); }
+.parent h1, .parent h2 { text-wrap: balance; }
+.grid2 { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.grid2 > * { min-width: 0; }
+button.tint { background: var(--action-soft); border-color: var(--action); color: var(--action-deep); }
+button.caution { color: var(--caution-ink); border-color: var(--caution-ink); }
+button.caution:hover:not(:disabled) { background: var(--sunk); border-color: var(--caution-ink); }
+button.quiet.caution { border-color: transparent; }
+
+/* ---- Intro */
+.intro { padding: var(--space-4) 0 0; }
+.intro h1 { font-size: var(--text-display); line-height: 1.1; margin: 0 0 var(--space-3); max-width: 20ch;
+  overflow-wrap: break-word; min-width: 0; }
+.lead { font-size: var(--text-l); color: var(--ink-soft); max-width: var(--measure); margin: 0; }
+.ai-line { margin: var(--space-3) 0 0; }
+
+/* ---- Kagaz Desk (P2): one working column, the promises beside it on wide screens */
+.desk-parent { grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--space-6); }
+.desk-main { display: grid; gap: var(--space-4); min-width: 0; }
+/* r5: /prep uses the 1200 px round-5 column (r5pages.css); its app bar scrolls away with the page (Neon P2). */
+body:has(main.page-parent) .appbar { position: static; }
+@media (min-width: 1024px) {
+  .desk-parent { grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); }
+  .promises { padding-top: var(--space-4); }
+}
+.ai-chip { display: inline-flex; align-items: center; min-height: 32px; padding: 2px var(--space-3); border-radius: var(--radius-pill);
+  background: var(--sunk); color: var(--ink-soft); font-size: var(--text-s); font-weight: 500; }
+.ai-chip.ok { background: var(--done-bg); color: var(--done-ink); }
+.ai-chip.wait { background: var(--now-bg); color: var(--now-ink); }
+
+/* ---- The workbench: each step says Done / Now / Next in a word; the active one is the open paper */
+.step { border: 1px solid var(--line); background: var(--sunk); box-shadow: none; transition: opacity var(--dur-1); }
+.step.now { background: var(--surface); border: 2px solid var(--now-line); }
+.step-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-2) var(--space-3); }
+.step-num { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--radius-s); background: var(--surface);
+  font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-soft); border: 1px solid var(--line); }
+.step.now .step-num { background: var(--now-bg); color: var(--now-ink); border-color: transparent; }
+.step.done .step-num { background: var(--done-bg); color: var(--done-ink); border-color: transparent; }
+.step-title { min-width: 0; }
+.step-title h2 { font-size: var(--text-xl); margin: 2px 0 var(--space-1); line-height: 1.2; }
+.step-title h2:focus { outline: none; }
+.step-title h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.step-title > p { margin: 0; }
+.step-sum { color: var(--ink-soft); }
+.tag:not([class*="tag-"]) { display: inline-flex; align-items: center; min-height: 28px; padding: 2px var(--space-3); border-radius: var(--radius-pill);
+  font-size: var(--text-s); font-weight: 600; background: var(--surface); color: var(--ink-soft); border: 1px solid var(--line); white-space: nowrap; }
+.tag.now { background: var(--now-bg); color: var(--now-ink); border-color: transparent; }
+.tag.done { background: var(--done-bg); color: var(--done-ink); border-color: transparent; }
+.step-body { margin-top: var(--space-4); }
+.step.folded { padding-block: var(--space-3); }
+.step.folded .step-head { grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; }
+.step.folded .step-title h2 { font-size: var(--text-l); margin: 0; }
+button.change { color: var(--action); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- Steps */
+/* Step 1: Worksheet | Skill practice. A two-part switch, not a menu: the chosen half is filled. */
+.practice-tabs { display: inline-flex; gap: 0; margin: 0 0 var(--space-5); border: var(--border) solid var(--line-strong); border-radius: var(--radius-pill); padding: var(--space-1); }
+.practice-tabs [role="tab"] { min-height: 44px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink-soft); padding: 0 var(--space-5); font-weight: 600; }
+.practice-tabs [role="tab"][aria-selected="true"] { background: var(--action-soft); color: var(--ink); box-shadow: inset 0 0 0 var(--border) var(--action); }
+#panel-skill > p { margin: 0 0 var(--space-3); }
+@media (max-width: 640px) { .practice-tabs { display: flex; } .practice-tabs [role="tab"] { flex: 1; padding: 0 var(--space-3); } }
+.ways { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-items: start; }
+.way { min-width: 0; display: grid; gap: var(--space-2); }
+.way > p { margin: 0; }
+.way-icon { width: 44px; height: 44px; border-radius: var(--radius-s); display: inline-grid; place-items: center; flex: none;
+  background: var(--action-soft); color: var(--action); }
+.parent svg.icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.way-label { display: flex; gap: var(--space-3); align-items: center; font-size: var(--text-m); font-weight: 500; }
+.drop { position: relative; display: grid; place-content: center; justify-items: center; text-align: center; gap: var(--space-1);
+  min-height: 160px; padding: var(--space-4); border: 2px dashed var(--line-strong); border-radius: var(--radius-m); background: var(--bg); }
+.drop b { font-weight: 600; max-width: 26ch; }
+.drop:hover { background: var(--action-soft); border-color: var(--action); }
+.drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sent-photo { max-width: 100%; border-radius: var(--radius-s); }
+.parent textarea, .parent input[type=text], .parent input[type=password] { font: inherit; width: 100%; padding: var(--space-2) var(--space-3);
+  min-height: var(--target); border: var(--border) solid var(--line-strong); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); }
+textarea.wispr-ready { border-color: var(--action); box-shadow: 0 0 0 3px var(--action-soft); }
+.parent pre { white-space: pre-wrap; font-size: var(--text-s); background: var(--bg); padding: var(--space-3); border-radius: var(--radius-s); }
+.status-line:empty { display: none; }
+.samples { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.samples > p { margin: 0 0 var(--space-2); }
+.fineprint { margin-top: var(--space-3); }
+.parent summary { min-height: var(--target); display: flex; align-items: center; cursor: pointer; }
+.fineprint > summary { color: var(--ink-soft); font-size: var(--text-s); }
+/* "More settings" reads as a control, not a footnote (critique, 9 Dec). */
+details.more > summary { display: inline-flex; align-items: center; min-height: var(--target); padding: 0 var(--space-4);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-s); font-weight: 500; color: var(--ink); cursor: pointer; }
+details.more > summary:hover { border-color: var(--action); background: var(--action-soft); }
+details.more { margin: var(--space-3) 0; }
+.more-body { display: grid; gap: var(--space-2); padding: var(--space-2) 0; }
+.more-body p { margin: 0; }
+.empty { color: var(--ink-soft); background: var(--bg); border-radius: var(--radius-s); padding: var(--space-4); text-align: center; }
+
+/* ---- Cards to check */
+.cards { display: grid; gap: var(--space-3); }
+.card-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-4) var(--space-4) var(--space-3);
+  display: grid; gap: var(--space-3); }
+.card-item.ok { background: var(--done-bg); border-color: transparent; }
+.card-item.draft, .card-item.edited { background: var(--now-bg); border-color: transparent; }
+/* Slate: a full brown fill floods the step; keep the surface and let the edge and the tag carry "to check". */
+[data-theme="slate"] .card-item.draft, [data-theme="slate"] .card-item.edited { background: var(--surface); border-color: var(--now-line); }
+.card-item.ok .badge.ok { background: var(--surface); }
+.card-item .chip { background: var(--surface); }
+.approve-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);
+  background: var(--bg); border-radius: var(--radius-m); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
+.approve-bar .count { font-weight: 600; font-variant-numeric: tabular-nums; }
+#approveAll { display: inline-flex; gap: var(--space-2); align-items: center; }
+.card-head { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.card-n { font-size: var(--text-s); color: var(--ink-soft); font-weight: 500; }
+.badge { display: inline-flex; align-items: center; border-radius: var(--radius-pill); padding: 2px var(--space-3); font-size: var(--text-s);
+  border: 1px solid var(--line-strong); }
+.badge.ok { background: var(--done-bg); border-color: transparent; color: var(--done-ink); }
+.badge.draft, .badge.edited { background: var(--surface); border-color: transparent; color: var(--now-ink); }
+.card-q { font-size: var(--text-l); font-weight: 500; line-height: 1.45; margin: 0; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip { display: inline-flex; align-items: center; min-height: 32px; padding: 2px var(--space-3); border-radius: var(--radius-pill);
+  background: var(--sunk); font-size: var(--text-s); }
+.warnings:empty { display: none; }
+.warnings .note { margin: 0; background: none; padding: 0; color: var(--now-ink); font-size: var(--text-xs); }
+.card-item.approved .warnings { display: none; }
+.card-foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2) var(--space-4); border-top: 1px solid var(--line);
+  padding-top: var(--space-2); }
+.card-foot details.edit { flex: 1 1 260px; min-width: 0; }
+.card-foot details.edit > summary { color: var(--action); font-weight: 500; }
+.edit-body { display: grid; gap: var(--space-3); padding: var(--space-2) 0 var(--space-3); }
+.edit-body label { display: grid; gap: var(--space-1); font-size: var(--text-s); }
+.remove-row { display: flex; justify-content: flex-end; }
+.speakable .row { margin-top: var(--space-1); gap: var(--space-2); }
+.speak-field { min-height: var(--target); padding: var(--space-1) var(--space-3); font-size: var(--text-s); background: var(--action-soft);
+  border-color: transparent; color: var(--action-deep); font-weight: 600; }
+.approve { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--target); margin-left: auto; cursor: pointer; }
+input.switch { appearance: none; width: 52px; height: 32px; margin: 0; border-radius: var(--radius-pill); background: var(--line-strong);
+  position: relative; cursor: pointer; flex: none; transition: background-color var(--dur-1); }
+input.switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--surface); transition: transform var(--dur-1); }
+input.switch:checked { background: var(--action); }
+input.switch:checked::after { transform: translateX(20px); }
+/* A switch is 32 px tall; its label row is the 44 px target. */
+.approve:has(input.switch) { padding-block: var(--space-1); }
+
+/* ---- Step 3: the two safety cards (option 3's guardrails, in Kagaz colours) */
+.modes { border: 0; padding: 0; margin: 0 0 var(--space-4); min-width: 0; }
+.safety-pair { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-items: start; }
+.safety { display: grid; align-content: start; gap: var(--space-2); background: var(--bg); border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m); padding: var(--space-4); transition: border-color var(--dur-1), background-color var(--dur-1); }
+.safety.chosen { background: var(--surface); border: 2px solid var(--action); }
+.mode { display: grid; gap: var(--space-2); cursor: pointer; }
+.mode-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-height: var(--target); }
+.mode-top b { font-size: var(--text-l); font-weight: 600; flex: 1 1 14ch; min-width: 0; }
+.tag.chosen { background: var(--done-bg); color: var(--done-ink); border-color: transparent; }   /* status, not an action (Neon, polish 1) */
+.mode-text { color: var(--ink-soft); font-size: var(--text-s); line-height: 1.55; }
+.guards { list-style: none; margin: var(--space-1) 0 0; padding: 0; display: grid; gap: var(--space-1); font-size: var(--text-s); }
+.guards li { display: flex; gap: var(--space-2); align-items: flex-start; line-height: 1.5; }
+.guards svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--done-ink); }
+.guards li.off svg { color: var(--ink-soft); }
+.mode-extra { display: grid; gap: var(--space-1); border-top: 1px solid var(--line); padding-top: var(--space-2); }
+.mode-extra:empty { display: none; }
+.mode-extra p { margin: 0; }
+.safety:not(.chosen) .mode-extra .check:has(input:disabled) { color: var(--ink-soft); }
+.check { display: flex; gap: var(--space-2); align-items: flex-start; font-size: var(--text-s); line-height: 1.55; min-height: var(--target); }
+.check input { margin-top: 4px; flex: none; }
+.parent input[type=checkbox]:not(.switch), .parent input[type=radio] { width: 22px; height: 22px; }
+/* The Google 18+ / guardian box sits in the account panel on every page: same size as the parent boxes (B12). */
+.attest-notice input[type=checkbox] { width: 22px; height: 22px; flex: none; }
+#family .attest-notice label.check { display: flex; align-items: flex-start; gap: var(--space-3); }
+/* Consent is a ruled section of Step 3, not a card inside the step card. */
+#child #consent { margin: var(--space-4) 0; padding: var(--space-4) 0 0; box-shadow: none; background: none; border: 0;
+  border-top: 1px solid var(--line); border-radius: 0; }
+
+/* ---- Start: right after consent, above the fine print, so Step 3 ends its decisions on the primary button (Neon P2). */
+.startbar { margin: var(--space-4) 0; }
+.startbar-in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.startbar #startStatus { flex: 1 1 100%; margin: 0; font-size: var(--text-s); order: 3; }
+.startbar #startStatus:empty { display: none; }
+.startbar #startSession { order: 1; }
+.startbar #lastSheet { order: 2; }
+/* Step 1's status and "what was read" stay visible when the step folds after a photo is read. */
+.step-after { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.step-after:not(:has(#ingestStatus:not(:empty))):not(:has(#readBox:not([hidden]))) { display: none; }
+
+@media (max-width: 767px) {
+  .step { padding: var(--space-3); }
+  .safety { padding: var(--space-3); }
+  .startbar #startSession { flex: 1 1 100%; }
+  .card-item { padding-inline: var(--space-3); }
+  .step.folded .step-head { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .step.folded .change { grid-column: 2 / -1; justify-self: start; padding-inline: 0; }
+  .card-q { font-size: var(--text-m); }
+  .approve { margin-left: 0; }
+}
+
+/* ---- The promises (beside the workbench on wide screens, under it on phones) */
+.promises { display: grid; gap: var(--space-4); }
+.promises h2 { font-size: var(--text-l); margin: 0; }
+.promises ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.promises li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: var(--space-3); align-items: start; line-height: 1.5; }
+.promises li svg { width: 20px; height: 20px; margin-top: 2px; color: var(--action); }
+.promises li b { display: block; font-weight: 600; }
+.judge-call { display: grid; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius-m); background: var(--sunk); }
+.judge-call b { font-family: var(--font-display); font-size: var(--text-l); font-weight: var(--weight-heading); }
+.judge-call a { font-weight: 600; color: var(--action); min-height: var(--target); display: inline-flex; align-items: center; }
+
+/* ---- Family account (Settings sheet, outside .parent): same field and target sizes as the page */
+#family { display: grid; gap: var(--space-3); }
+#family h2 { font-family: var(--font-display); font-weight: var(--weight-heading); font-size: var(--text-l); margin: 0; }
+#family p { margin: 0; }
+#family label { display: grid; gap: var(--space-1); font-size: var(--text-s); }
+#family input[type=text], #family input[type=password] { font: inherit; width: 100%; padding: var(--space-2) var(--space-3);
+  min-height: var(--target); border: var(--border) solid var(--line-strong); border-radius: var(--radius-s); background: var(--surface); color: var(--ink); }
+#family summary { min-height: var(--target); display: flex; align-items: center; cursor: pointer; color: var(--action); font-weight: 500; }
+#family details > :not(summary) { margin-top: var(--space-2); }
+#family .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+#family .fam-link { overflow-wrap: anywhere; }
+#family .fam-link:empty { display: none; }
+
+/* Polish pass (9 Dec): "Delete all progress" lives apart from Start, below the fine print, behind a rule. */
+.danger:not(:empty) { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--rule); }
+/* Phones: the judge path sits under the hero as one quiet link; the aside card is far down the page there. */
+.judge-mini { display: none; }
+@media (max-width: 640px) {
+  .judge-mini { display: inline-flex; align-items: center; min-height: var(--target); font-size: var(--text-s); font-weight: 600; color: var(--action); }
+}
+
+/* Start is the page's one strong action (Neon, polish 1). */
+#startSession { min-width: 260px; }
+@media (max-width: 640px) { #startSession { width: 100%; min-width: 0; justify-content: center; } }

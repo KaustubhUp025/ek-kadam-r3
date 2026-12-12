@@ -1,0 +1,113 @@
+/* Ek Kadam design tokens: "Kagaz & Slate" (see DESIGN.md). The only place raw values live.
+   r4: themes sit on <html data-theme="paper|slate">; paper is :root. Checked by scripts/contrast.mjs.
+   Warm notebook paper, one pine action colour, ochre for "now", eucalyptus for "done".
+   Adult pages get an editorial serif for headings; the learner screen stays in Lexend only.
+   Nothing moves by itself. */
+@font-face { font-family: "Lexend"; font-weight: 300 700; font-display: swap; src: url(/static/assets/fonts/lexend-latin-variable.woff2) format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 300 700; font-display: swap; size-adjust: 105%;
+  src: url(/static/assets/fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: "Fraunces"; font-weight: 400 700; font-display: swap; src: url(/static/assets/fonts/fraunces-latin-variable.woff2) format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 500 700; font-display: swap;
+  src: url(/static/assets/fonts/noto-serif-devanagari-variable.woff2) format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A8E0-A8FF; }
+
+:root {
+  /* Paper and ink */
+  --bg: #f3efe6;          /* r5: warm page (Penpot bg.page) */
+  --paper-2: #f8f6f1;     /* r5: reflection and quote card fill */
+  --surface: #ffffff;
+  --sunk: #efece4;        /* tinted passive panel */
+  --ink: #1c2421;
+  --ink-soft: #525c57;    /* 6.6:1 on paper */
+  --line: #dfdbd0;        /* hairline, decorative */
+  --line-strong: #8a877d; /* control borders, 3:1+ on paper */
+  --hairline: #d6d0c4;    /* r5: card hairlines, app bar rule, Quiet buttons, info cards with no bar */
+  --tray: #ece7dc;        /* r5: Stone buttons, tray panels */
+  --recess: #efeae0;      /* r5: recessed wells (pause meter, receipt) */
+
+  /* One action colour */
+  --action: #1f5c4d; --action-deep: #17473b; --action-soft: #e4eeea; --on-action: #ffffff;
+
+  /* State is always colour plus a word */
+  --done-bg: #e7f2ec; --done-ink: #256147;
+  --now-bg: #fbf3e4;  --now-ink: #7a4a10; --now-line: #ad7a26;
+  --note-bg: #fbf3e4;
+  --doubt-bg: #ece7dc; --doubt-line: #4a5954; /* r5: slate bar, doubt answers only */
+  --wispr-line: #f6f2e8;  /* r5: the line being dictated in a Wispr field */
+  --gloss: #eef4f1;       /* r5: tap-a-word meaning card */
+  --caution-ink: #9e3b2b; /* parent-only, for actions that delete; never on the learner screen */
+
+  /* Signature: the notebook margin line */
+  --margin: #cfae7a; --rule: #ece8df;
+  /* r5 notebook page (adult pages only): faint ruled lines and the ochre margin line behind the cards. */
+  --page-rule: #e6dfd1; --page-margin: #dcc398;
+
+  /* Focus: one visible ring everywhere */
+  --focus: #1f5c4d;
+
+  /* Type. Adult pages: Fraunces headings (Noto Serif Devanagari for Hindi). Learner: Lexend only. */
+  --font-display: "Fraunces", Georgia, "Noto Serif", serif;
+  --font-body: "Lexend", "Segoe UI", system-ui, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace; /* Mono/Math (A7k); IBM Plex not bundled */
+  --weight-heading: 600;
+  --text-xs: .8125rem; --text-s: .9375rem; --text-m: 1.0625rem; --text-l: 1.25rem; --text-xl: 1.55rem; --text-2xl: 2rem;
+  --text-q: 1.625rem; --text-q28: 1.75rem; /* r5 Learner/Question 26, Q28 */
+  --lh-body: 1.6; --lh-label: 1.3; --lh-q: 1.35; --lh-heading: 1.2;
+  --text-display: clamp(2rem, 3.8vw, 2.9rem);
+
+  /* Spacing (4px base) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --space-7: 48px; --space-8: 72px;
+
+  /* Size and grid */
+  --target: 44px; --target-learner: 48px; --page-narrow: 920px; --page-wide: 1160px; --measure: 66ch;
+
+  /* Shape */
+  --radius-s: 10px; --radius-m: 14px; --radius-l: 18px; --radius-pill: 999px; --border: 1.5px;
+
+  /* Depth: one barely-there shadow for surfaces on the page */
+  --scrim: rgb(28 36 33 / .32); --shadow-sheet: -12px 0 40px -20px rgb(28 36 33 / .35);
+  --shadow-1: 0 1px 2px rgb(28 36 33 / .04), 0 8px 24px -14px rgb(28 36 33 / .14);
+  --shadow-float: 0 2px 4px rgb(28 36 33 / .06), 0 12px 32px -12px rgb(28 36 33 / .22);
+
+  /* Motion: only after an action or while someone speaks; 0 under Freeze motion */
+  --dur-1: 120ms; --dur-2: 150ms; --dur-3: 150ms; /* r4: nothing over 150 ms (CLAUDE.md 3.1) */
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+}
+
+/* The learner screen: one sans family, slightly larger targets. */
+body.learner { --font-display: var(--font-body); --weight-heading: 600; --target: var(--target-learner); }
+/* 16+ Independent mode: the same palette, a little more grown-up. */
+body.learner[data-learner-mode="adult"] { --radius-m: 10px; --radius-l: 12px; }
+
+/* Learner card: a warm index card (Neon build review 3). */
+body.learner { --surface: #fffdf9; --line: #e6dfd1; }
+
+/* Calm Slate Dark (r4, UI4): a low-glare evening surface. Same roles, same words; no pure black or white. */
+[data-theme="slate"] {
+  color-scheme: dark;
+  --bg: #1b2124; --surface: #232b2f; --sunk: #161c1f;
+  --ink: #ebe8e1; --ink-soft: #b4b9b3; --line: #3d484e; --line-strong: #7f8c91;
+  --action: #8fcbb7; --action-deep: #a9d9c8; --action-soft: #233a32; --on-action: #10241e;
+  --done-bg: #1f3329; --done-ink: #a3d8b8;
+  --now-bg: #33291a; --now-ink: #f0c98a; --now-line: #c89a4a;
+  --note-bg: #33291a;
+  --paper-2: #20272a; --tray: #2b3438; --recess: #161c1f; --hairline: #3d484e;
+  --doubt-bg: #2b3438; --doubt-line: #9fb3ac; --wispr-line: #2a3236; --gloss: #22332d;
+  --caution-ink: #f0a596; /* parent-only, delete actions */
+  --margin: #8c7650; --rule: #38434a;
+  --page-rule: #252f34; --page-margin: #5e5139;
+  /* Picture art is drawn in dark ink for paper: on slate it sits on a soft light plate, dimmer than the text. */
+  --pic-plate: #b9bcb4; --art-dim: brightness(.78) saturate(.85);
+  --focus: #9fd6c3;
+  --scrim: rgb(8 12 14 / .55); --shadow-sheet: -12px 0 40px -20px rgb(0 0 0 / .6);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .2), 0 8px 24px -14px rgb(0 0 0 / .5);
+  --shadow-float: 0 2px 6px rgb(0 0 0 / .35), 0 16px 40px -8px rgb(0 0 0 / .7);
+}
+[data-theme="slate"] body.learner { --surface: #252e32; --line: #435057; }
+
+/* Hindi needs taller lines (Penpot Hindi/* styles). */
+:lang(hi) { --lh-body: 1.75; --lh-label: 1.5; --lh-q: 1.6; --lh-heading: 1.5; }
+
+/* Freeze motion and the system setting both stop every transition. */
+@media (prefers-reduced-motion: reduce) { :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; } }
+[data-motion="off"] { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }

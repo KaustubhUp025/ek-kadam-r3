@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.playwright-mcp/
+node_modules/
+*.webm
+*.wav
+*.mp4
+tests/voices/
+tests/photos/
+
+# React build output (made by npm run build or the Docker frontend stage)
+web/static/app/

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ek Kadam · Parent setup</title>
+  <link rel="icon" href="/static/assets/art/logo.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#f8f6f1">
+  <link rel="apple-touch-icon" href="/static/assets/icons/apple-touch-180.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="adult">
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="brand" href="/"><img src="/static/assets/art/logo.svg" alt="">Ek Kadam</a>
+    <span class="pill status" id="aiStatus">Checking AI…</span>
+    <span class="appbar-gap"></span>
+    <button type="button" class="quiet" id="langToggle" lang="hi" data-i18n="lang.toggle">हिन्दी</button>
+    <button type="button" class="quiet" id="openSettings" aria-controls="settings" aria-expanded="false">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      <span data-i18n="ui.settings">Settings</span></button>
+  </div>
+  <ul class="trust" aria-label="Promises">
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="trust.answer">Never gives the answer</span></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="trust.voice">Voice recordings are not saved</span></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="trust.approve">You approve every card</span></li>
+  </ul>
+</header>
+
+<main class="parent">
+  <div class="intro">
+    <h1 data-i18n="parent.hello">Tonight's homework, one calm step at a time</h1>
+    <p class="lead" data-i18n="parent.lead">A voice-first homework helper for autistic learners of any age. It helps the learner
+      finish their own answer and never gives the answer.</p>
+  </div>
+
+  <!-- First visit: consent comes first. Once given, it lives in Settings (parent.js moves it). -->
+  <section class="panel margin-rule" id="consent">
+    <h2 data-i18n="consent.title">Before your child uses voice</h2>
+    <p data-i18n="consent.text">Ek Kadam listens only to help your child think step-by-step—it never gives away
+      answers or saves voice recordings. As a parent or guardian, you can turn off voice or delete progress
+      anytime in one tap.</p>
+    <p><label class="check"><input type="checkbox" id="consentBox"> <span data-i18n="consent.box">I am the parent or legal
+      guardian, and I allow voice hints for my child.</span></label></p>
+    <p class="note" id="consentState" role="status"></p>
+    <div class="row">
+      <button type="button" id="voiceOff" hidden data-i18n="consent.off">Turn off voice</button>
+      <button type="button" class="caution" id="deleteAll" data-i18n="consent.delete">Delete all progress</button>
+    </div>
+  </section>
+
+  <nav aria-label="Setup steps" class="journey-nav">
+    <ol class="rail journey">
+      <li id="goAdd"><a href="#add"><span class="num">1</span><span class="name" data-i18n="parent.railAdd">Add homework</span></a><span class="tag"></span></li>
+      <li id="goCheck"><a href="#preview"><span class="num">2</span><span class="name" data-i18n="parent.railCheck">Check cards</span></a><span class="tag"></span></li>
+      <li id="goChild"><a href="#child"><span class="num">3</span><span class="name" data-i18n="parent.railStart">Start together</span></a><span class="tag"></span></li>
+    </ol>
+  </nav>
+
+  <section class="panel journey-target" id="add">
+    <header class="step-head">
+      <p class="eyebrow"><span data-i18n="parent.step">Step</span> 1</p>
+      <h2 data-i18n="parent.addTitle">Add today's homework</h2>
+    </header>
+    <div class="ways">
+      <div class="way">
+        <label class="drop" for="file">
+          <span class="way-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <b data-i18n="parent.upload">Upload a photo, WhatsApp screenshot or PDF</b>
+          <span class="muted" data-i18n="parent.uploadHow">Tap to choose, or drop the file here</span>
+          <input type="file" id="file" accept="image/*,application/pdf">
+        </label>
+        <p class="muted" data-i18n="parent.nudge">Photograph just the questions; leave out the name.</p>
+        <p><label class="check"><input type="checkbox" id="hideTop"> <span data-i18n="parent.hideTop">Hide the top strip (name, roll no., school)
+          on this phone before sending</span></label></p>
+        <details id="sentBox" hidden>
+          <summary data-i18n="parent.sent">The photo that was sent</summary>
+          <img id="sentPhoto" class="sent-photo" data-i18n-alt="parent.sentAlt" alt="The homework photo as sent, with the top strip blacked out">
+        </details>
+      </div>
+      <div class="way">
+        <label for="text" class="way-label"><span class="way-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+          <span data-i18n="parent.textLabel">Read the school diary aloud with Wispr Flow, or paste the questions</span></label>
+        <textarea id="text" rows="5" data-i18n-placeholder="parent.textPlaceholder" placeholder="Question 1, why do plants need sunlight? Question 2, …"></textarea>
+        <div class="row">
+          <button type="button" class="tint" id="dictate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="parent.dictate">Dictate with Wispr Flow</span></button>
+          <button type="button" class="primary" id="compile" data-i18n="parent.make">Make cards</button>
+        </div>
+        <p class="muted" data-i18n="parent.wisprPill">Wispr Flow: for adults setting up</p>
+      </div>
+    </div>
+    <p id="ingestStatus" class="status-line" role="status"></p>
+    <details id="readBox" hidden open>
+      <summary data-i18n="parent.readWhat">What the AI read from your photo. Compare it with the page; a tilted or blurry
+        photo can be read wrongly.</summary>
+      <pre id="readText"></pre>
+    </details>
+    <div class="samples">
+      <p class="muted" data-i18n="parent.samplesLead">No homework handy? Try a sample:</p>
+      <div class="row" id="samples"></div>
+    </div>
+    <details class="fineprint">
+      <summary data-i18n="parent.howHandled">How your photo and your child's voice are handled</summary>
+      <p class="muted" data-i18n="parent.privacy">Photos are read briefly by Google's AI (possibly outside India) and pasted text in Mumbai, never used for training. Ek Kadam keeps only the question cards, in this browser, never your photo or raw text. Please leave out your child's name from both.</p>
+      <p class="muted" id="voiceOwn" data-i18n="parent.voiceOwn">In Under-16 mode your child's voice is turned into words on our own speech server, not by Google's AI (unless you allow Chrome's speech service below).</p>
+    </details>
+  </section>
+
+  <section class="panel journey-target" id="preview">
+    <header class="step-head">
+      <p class="eyebrow"><span data-i18n="parent.step">Step</span> 2</p>
+      <h2 data-i18n="parent.checkTitle">Check every card</h2>
+      <p class="muted" data-i18n="parent.checkNote">The learner only ever sees words that are on these cards.</p>
+    </header>
+    <p id="noCards" class="empty" data-i18n="parent.noCards">No cards yet. Load a sample or add homework above.</p>
+    <div id="cards" class="cards"></div>
+    <div class="row">
+      <button type="button" id="approveAll" data-i18n="parent.approveAll">Approve all</button>
+    </div>
+  </section>
+
+  <section class="panel journey-target" id="child">
+    <header class="step-head">
+      <p class="eyebrow"><span data-i18n="parent.step">Step</span> 3</p>
+      <h2 data-i18n="parent.learner">The learner</h2>
+    </header>
+    <fieldset class="modes">
+      <legend data-i18n="parent.who">Who will speak the answers?</legend>
+      <label class="mode"><input type="radio" name="speaker" value="under16" id="under16">
+        <span><b data-i18n="parent.under16">Under-16 safe mode.</b> <span data-i18n="parent.under16Text">Wispr is for grown-ups (reading the diary). The child speaks
+        to this app's own speech service, never to Wispr. Quit Wispr before the child starts.</span></span></label>
+      <label class="check sub"><input type="checkbox" id="browserSpeech"> <span data-i18n="parent.browserSpeech">Under-16 mode: if our speech service is
+        not available, allow Chrome's speech service. The child's audio then goes to Google.</span></label>
+      <label class="mode"><input type="radio" name="speaker" value="older" id="older">
+        <span><b data-i18n="parent.older">Independent mode (16+, Wispr Flow).</b> <span data-i18n="parent.olderText">For learners
+        16 and older (NIOS, board exams). The learner speaks with Wispr Flow, which cleans up the speech. Clues still
+        come one small step at a time, and the app never gives the answer.</span></span></label>
+      <div class="sub">
+        <p><button type="button" id="loadNios" data-i18n="parent.loadNios">Load the NIOS sample (Class 10)</button></p>
+        <label class="check"><input type="checkbox" id="confirmed"> <span data-i18n="parent.confirmed">The speaker is 16 or older (with a
+          parent's consent if under 18), or Wispr has given written permission</span></label>
+        <label class="check"><input type="checkbox" id="wispr"> <span><span data-i18n="parent.wisprAnswers">The speaker answers with Wispr Flow</span>
+          (<span id="shortcut"></span>)</span></label>
+      </div>
+    </fieldset>
+    <p class="note" id="voiceNote" hidden></p>
+    <details class="more">
+      <summary data-i18n="parent.more">More settings: repeated phrases, waiting time, access code, Wispr test</summary>
+      <div class="more-body">
+        <label for="echo" data-i18n="parent.echoLabel">Phrases the learner often repeats (one per line).
+          Add “= break” to open the break screen.</label>
+        <textarea id="echo" rows="3" placeholder="Chhota Bheem time = break"></textarea>
+        <label for="patience" id="patienceLabel"></label>
+        <input type="range" id="patience" min="3" max="8" step="1">
+        <div id="codeRow" hidden>
+          <label for="code" data-i18n="parent.codeLabel">Access code: wakes the speech service (about 2 minutes)</label>
+          <input type="password" id="code" autocomplete="off">
+        </div>
+        <label for="wisprTest" data-i18n="parent.wisprTest">Test: click here, press the shortcut, say a few words, press it again</label>
+        <textarea id="wisprTest" rows="2"></textarea>
+        <p id="wisprResult" role="status"></p>
+        <p class="muted" data-i18n="parent.meeting">If Wispr asks whether you are in a meeting, turn that off before your child
+          starts: Wispr → Settings → Notetaker → Meeting detection →
+          “Automatically detect any call”.</p>
+        <p><button type="button" id="wordlist" data-i18n="parent.wordlist">Copy wordlist for Wispr's dictionary</button></p>
+        <p id="wordStatus" role="status"></p>
+      </div>
+    </details>
+    <p class="muted" data-i18n="parent.thirdParty">Wispr Flow and browser speech send audio to their makers' servers.
+      A parent should agree before a child uses them. Answers are stored only in this browser.</p>
+  </section>
+
+  <footer class="judge-call">
+    <span><b data-i18n="parent.judgeTitle">Judging this? Hear it work.</b> <span class="muted" data-i18n="parent.judgeText">A narrated tour, then try to make it answer. No mic or keys.</span></span>
+    <a href="/judge#tour" data-i18n="parent.judgeOpen">Open the judge tour</a>
+  </footer>
+</main>
+
+<div class="startbar">
+  <div class="startbar-in">
+    <p id="startStatus" role="status"></p>
+    <a class="button" id="lastSheet" href="/sheet" hidden data-i18n="parent.lastSheet">Last session sheet</a>
+    <button type="button" class="primary" id="startSession"></button>
+  </div>
+</div>
+
+<!-- Settings sheet: consent (after the first visit), family account and sharing. -->
+<div class="scrim" id="settingsScrim" hidden></div>
+<aside class="sheet" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <header class="sheet-head">
+    <h2 id="settingsTitle" tabindex="-1" data-i18n="settings.title">Settings and family</h2>
+    <button type="button" class="quiet" id="closeSettings"><span data-i18n="ui.close">Close</span></button>
+  </header>
+  <div id="consentHome"></div>
+  <section class="panel" id="family" hidden aria-labelledby="familyTitle">
+    <h2 id="familyTitle" data-i18n="acct.title">Family account (optional)</h2>
+    <p class="muted" data-i18n="acct.why">Keep sessions across phones and give a teacher or therapist a read-only link.</p>
+    <div id="familyOut">
+      <div class="grid2">
+        <label><span data-i18n="acct.nickname">Child's nickname (not the real name)</span>
+          <input type="text" id="famNick" maxlength="30" autocomplete="off"></label>
+        <label><span data-i18n="acct.pin">6-digit PIN</span>
+          <input type="password" id="famPin" inputmode="numeric" maxlength="6" autocomplete="new-password"></label>
+      </div>
+      <p><button type="button" class="tint" id="famCreate" data-i18n="acct.create">Create family</button></p>
+      <details>
+        <summary data-i18n="acct.haveOne">Already have a family code?</summary>
+        <div class="grid2">
+          <label><span data-i18n="acct.code">Family code</span>
+            <input type="text" id="famCode" maxlength="9" autocomplete="off" autocapitalize="characters"></label>
+          <label><span data-i18n="acct.pin">6-digit PIN</span>
+            <input type="password" id="famPin2" inputmode="numeric" maxlength="6" autocomplete="current-password"></label>
+        </div>
+        <p><button type="button" id="famSignin" data-i18n="acct.signin">Sign in</button></p>
+      </details>
+    </div>
+    <div id="familyIn" hidden>
+      <p id="famState"></p>
+      <div class="row">
+        <a class="button tint" href="/educator" id="famProgress" data-i18n="acct.progress">Open progress</a>
+        <button type="button" id="famShare" data-i18n="acct.share">Make a teacher link</button>
+        <button type="button" id="famCopy" data-i18n="acct.copyCode">Copy family code</button>
+      </div>
+      <p class="muted" id="famLink"></p>
+      <div class="row quiet-row">
+        <button type="button" class="quiet" id="famStop" data-i18n="acct.stopShare">Stop sharing</button>
+        <button type="button" class="quiet" id="famOut" data-i18n="acct.signout">Sign out on this phone</button>
+        <button type="button" class="quiet caution" id="famDelete" data-i18n="acct.delete">Delete family account</button>
+      </div>
+    </div>
+    <p class="note" id="famStatus" role="status" hidden></p>
+  </section>
+</aside>
+<script src="/static/js/state.js"></script>
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/wispr.js"></script>
+<script src="/static/js/account.js"></script>
+<script src="/static/js/parent.js"></script>
+<script src="/static/js/family.js"></script>
+<script src="/static/js/journey.js"></script>
+<script src="/static/js/sheet-panel.js"></script>
+</body>
+</html>

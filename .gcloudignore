@@ -1,0 +1,15 @@
+.venv/
+.git/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.playwright-mcp/
+node_modules/
+*.webm
+*.wav
+*.mp4
+__pycache__/
+tests/
+brain/
+.playwright-mcp/

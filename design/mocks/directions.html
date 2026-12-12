@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-dir="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ek Kadam · Direction mock-off</title>
+<style>
+/* ---------- Fonts (self-hosted, OFL) ---------- */
+@font-face { font-family: "Lexend"; src: url(fonts/lexend-latin-variable.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Noto Deva"; src: url(fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format("woff2"); font-weight: 400; size-adjust: 105%; }
+@font-face { font-family: "Fraunces"; src: url(fonts/Fraunces-var.ttf) format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Tiro Deva"; src: url(fonts/TiroDevanagariHindi-Regular.ttf) format("truetype"); }
+@font-face { font-family: "Jakarta"; src: url(fonts/PlusJakartaSans-var.ttf) format("truetype"); font-weight: 200 800; }
+@font-face { font-family: "Hind"; src: url(fonts/Hind-Medium.ttf) format("truetype"); font-weight: 500; }
+@font-face { font-family: "Hind"; src: url(fonts/Hind-SemiBold.ttf) format("truetype"); font-weight: 600; }
+
+/* ---------- Direction A: Kagaz & Slate ---------- */
+[data-dir="a"] {
+  --canvas: #F8F6F1; --surface: #FFFFFF; --tint: #EFECE4; --line: #DFDBD0;
+  --ink: #1C2421; --ink-2: #525C57;
+  --act: #1F5C4D; --act-hover: #17473B; --act-soft: #E4EEEA; --on-act: #fff;
+  --now: #8F5714; --now-bg: #FBF3E4; --now-line: #DFC496;
+  --done: #256147; --done-bg: #E7F2EC;
+  --danger: #9E3B2B;
+  --rule: rgba(214,133,118,.55); --paper-rule: #ECE8DF;
+  --display: "Fraunces", "Tiro Deva", Georgia, serif; --display-wt: 560; --display-track: -0.015em;
+  --body: "Lexend", "Noto Deva", system-ui, sans-serif;
+  --r-card: 14px; --r-btn: 10px; --shadow: 0 1px 2px rgba(28,36,33,.04), 0 6px 24px -12px rgba(28,36,33,.10);
+}
+/* ---------- Direction B: Neel & Linen ---------- */
+[data-dir="b"] {
+  --canvas: #F5F7F9; --surface: #FFFFFF; --tint: #EAF0F4; --line: #D8E1E8;
+  --ink: #152232; --ink-2: #4D5E70;
+  --act: #1D4F73; --act-hover: #143A56; --act-soft: #E6EEF5; --on-act: #fff;
+  --now: #9A5B13; --now-bg: #FDF5E8; --now-line: #E3C79B;
+  --done: #1F6B5C; --done-bg: #E6F4F1;
+  --danger: #A13333;
+  --rule: transparent; --paper-rule: transparent;
+  --display: "Jakarta", "Hind", system-ui, sans-serif; --display-wt: 680; --display-track: -0.02em;
+  --body: "Lexend", "Hind", system-ui, sans-serif;
+  --r-card: 16px; --r-btn: 12px; --shadow: 0 1px 2px rgba(21,34,50,.05), 0 8px 28px -14px rgba(21,34,50,.14);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #2a2d2c; font-family: var(--body); color: var(--ink); }
+.stage-head { color: #e8e6df; padding: 22px 32px 6px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.stage-head h1 { font: 600 20px/1.2 "Lexend"; margin: 0; }
+.stage-head p { margin: 0; color: #b8b5ab; font-size: 14px; }
+.stage-head a { color: #fff; font-size: 14px; border: 1px solid #666; padding: 6px 12px; border-radius: 999px; text-decoration: none; }
+.stage-head a.on { background: #fff; color: #222; }
+.stage { display: grid; grid-template-columns: 1000px 390px 390px 390px; gap: 28px; padding: 18px 32px 40px; align-items: start; overflow-x: auto; }
+.frame { background: var(--canvas); border-radius: 18px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.frame-label { color: #cfccc3; font-size: 13px; margin: 0 0 8px 4px; letter-spacing: .02em; }
+.phone { width: 390px; min-height: 844px; }
+.laptop { width: 1000px; min-height: 844px; }
+
+/* ---------- shared components ---------- */
+.hdr { display: flex; align-items: center; gap: 12px; padding: 16px 28px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--canvas) 85%, white); }
+.phone .hdr { padding: 14px 18px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: var(--display-wt); letter-spacing: var(--display-track); font-size: 22px; }
+.brand svg { width: 34px; height: 24px; }
+.hdr .sp { flex: 1; }
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--tint); color: var(--ink); font-size: 14px; }
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--done); }
+.ghost { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: var(--r-btn); border: 0; background: transparent; color: var(--ink); font: 500 15px var(--body); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: var(--r-btn); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 16px var(--body); }
+.btn.primary { background: var(--act); border-color: var(--act); color: var(--on-act); font-weight: 600; }
+.btn.tint { background: var(--act-soft); border-color: transparent; color: var(--act); font-weight: 600; }
+.btn svg, .ghost svg, .pill svg { width: 20px; height: 20px; flex: none; }
+.trust { display: flex; gap: 22px; flex-wrap: wrap; padding: 10px 28px; background: var(--tint); color: var(--ink-2); font-size: 13.5px; }
+.trust span { display: inline-flex; gap: 7px; align-items: center; }
+.trust svg { width: 16px; height: 16px; color: var(--done); }
+.phone .trust { padding: 10px 18px; gap: 6px 16px; font-size: 13px; }
+
+.rail { display: flex; gap: 0; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.rail li { flex: 1; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 3px solid var(--line); color: var(--ink-2); font-size: 15px; }
+.rail .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 600 14px var(--body); background: var(--tint); font-variant-numeric: tabular-nums; }
+.rail li.done { border-color: var(--done); color: var(--ink); }
+.rail li.done .n { background: var(--done-bg); color: var(--done); }
+.rail li.now { border-color: var(--now); color: var(--ink); font-weight: 600; }
+.rail li.now .n { background: var(--now-bg); color: var(--now); box-shadow: inset 0 0 0 1.5px var(--now-line); }
+.rail .st { margin-left: auto; font-size: 12.5px; font-weight: 500; }
+.rail li.done .st { color: var(--done); } .rail li.now .st { color: var(--now); }
+[data-dir="b"] .rail { gap: 8px; }
+[data-dir="b"] .rail li { border: 0; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+[data-dir="b"] .rail li.done { background: var(--done-bg); box-shadow: none; }
+[data-dir="b"] .rail li.now { background: var(--now-bg); box-shadow: inset 0 0 0 1.5px var(--now-line); }
+
+h2.display { font-family: var(--display); font-weight: var(--display-wt); letter-spacing: var(--display-track); font-size: 34px; line-height: 1.15; margin: 0; }
+.phone h2.display { font-size: 27px; }
+.lede { color: var(--ink-2); font-size: 16px; line-height: 1.6; margin: 8px 0 0; max-width: 56ch; }
+.eyebrow { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+
+.card { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow); border: 1px solid var(--line); }
+[data-dir="a"] .card.ruled { position: relative; padding-left: 30px !important; }
+[data-dir="a"] .card.ruled::before { content: ""; position: absolute; left: 16px; top: 0; bottom: 0; width: 2px; background: var(--rule); }
+
+.wrap { padding: 28px; }
+.phone .wrap { padding: 20px 18px; }
+.cols { display: grid; grid-template-columns: 1fr 340px; gap: 24px; margin-top: 22px; }
+
+.qcard { padding: 18px 20px; display: grid; gap: 10px; }
+.qhead { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--ink-2); }
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+.badge.ok { background: var(--done-bg); color: var(--done); }
+.badge.draft { background: var(--now-bg); color: var(--now); }
+.badge svg { width: 14px; height: 14px; }
+.qtext { font-size: 18px; font-weight: 500; line-height: 1.45; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--tint); font-size: 14px; }
+.chip.right { box-shadow: inset 0 0 0 1.5px var(--done); background: var(--done-bg); color: var(--done); }
+.qfoot { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+.qfoot .sp { flex: 1; }
+.toggle { display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 500; }
+.sw { width: 44px; height: 26px; border-radius: 999px; background: var(--act); position: relative; }
+.sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+.sw.off { background: var(--line); } .sw.off::after { right: auto; left: 3px; }
+
+.side { padding: 20px; display: grid; gap: 14px; align-self: start; }
+.side h3 { margin: 0; font: 600 16px var(--body); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 14.5px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; font-weight: 500; }
+.note { background: var(--now-bg); color: var(--now); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; }
+
+.ways { display: grid; gap: 12px; margin-top: 18px; }
+.way { display: flex; gap: 14px; align-items: center; padding: 16px; }
+.way .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--act-soft); color: var(--act); flex: none; }
+.way .ic svg { width: 22px; height: 22px; }
+.way b { display: block; font-size: 16px; font-weight: 600; }
+.way small { color: var(--ink-2); font-size: 13.5px; }
+.way.featured { box-shadow: inset 0 0 0 2px var(--act), var(--shadow); }
+.samples { margin-top: 14px; font-size: 14px; color: var(--ink-2); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.samples a { color: var(--act); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sticky { position: sticky; bottom: 0; padding: 14px 18px; background: color-mix(in srgb, var(--canvas) 90%, transparent); border-top: 1px solid var(--line); display: flex; gap: 10px; }
+.sticky .btn { flex: 1; }
+
+/* ---------- learner ---------- */
+.l-top { display: flex; align-items: center; gap: 10px; padding: 14px 18px; }
+.track { display: flex; gap: 6px; flex: 1; }
+.track span { flex: 1; height: 8px; border-radius: 99px; background: var(--line); }
+.track span.done { background: var(--done); }
+.track span.now { background: var(--now); }
+.l-meta { font-size: 14px; color: var(--ink-2); padding: 0 18px; display: flex; justify-content: space-between; }
+.question { margin: 12px 18px 0; padding: 20px 20px 18px; display: grid; gap: 14px; }
+.question .q { font-size: 25px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; }
+.clues { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.clues span { height: 28px; padding: 0 10px; border-radius: 99px; display: inline-flex; align-items: center; background: var(--tint); }
+.clues span.cur { background: var(--now-bg); color: var(--now); box-shadow: inset 0 0 0 1.5px var(--now-line); font-weight: 600; }
+.answer { margin: 14px 18px 0; padding: 16px; display: grid; gap: 12px; }
+.speak { min-height: 64px; font-size: 18px; border-radius: 14px; }
+.speak svg { width: 24px; height: 24px; }
+.waiting { display: flex; gap: 10px; align-items: center; color: var(--ink-2); font-size: 15px; padding: 2px 4px; }
+.waiting .bar { width: 4px; height: 22px; border-radius: 4px; background: var(--act); opacity: .5; }
+.pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pic { display: grid; place-items: center; gap: 6px; padding: 12px 6px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 15px; font-weight: 600; min-height: 116px; }
+.pic img { width: 54px; height: 54px; }
+.l-foot { display: flex; justify-content: space-between; padding: 16px 18px 22px; }
+.options { display: grid; gap: 8px; }
+.opt { display: flex; gap: 12px; align-items: center; min-height: 52px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
+.opt b { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--tint); font-size: 13px; }
+.composer { min-height: 116px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); padding: 14px; font-size: 16px; color: var(--ink-2); line-height: 1.55; }
+.adult .question .q { font-size: 21px; font-weight: 500; }
+.adult .question, .adult .answer { border-radius: 10px; }
+.hi { font-family: var(--body); }
+.hi-display { font-family: var(--display); }
+</style>
+</head>
+<body>
+<div class="stage-head">
+  <h1 id="title">Direction A · Kagaz &amp; Slate</h1>
+  <p id="sub">Warm notebook paper, Fraunces headings on adult pages, pine action, ochre "now", notebook margin rule.</p>
+  <a href="?d=a" id="la">A · Kagaz &amp; Slate</a><a href="?d=b" id="lb">B · Neel &amp; Linen</a>
+</div>
+
+<div class="stage">
+  <!-- ================= Laptop: parent step 2 ================= -->
+  <div>
+    <p class="frame-label">Parent · laptop 1000 · step 2 "Check cards"</p>
+    <div class="frame laptop">
+      <header class="hdr">
+        <div class="brand"><svg viewBox="0 0 34 24"><ellipse cx="8" cy="17" rx="7" ry="4.5" fill="var(--act)"/><ellipse cx="21" cy="11" rx="6" ry="4" fill="var(--now)"/><ellipse cx="29" cy="5" rx="4.5" ry="3" fill="var(--line)"/></svg>Ek Kadam</div>
+        <div class="sp"></div>
+        <span class="pill"><span class="dot"></span>Chiku · Voice on</span>
+        <button class="ghost">हिन्दी</button>
+        <button class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Settings</button>
+      </header>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Never gives the answer</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Voice is not stored</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>You approve every card</span>
+      </div>
+      <div class="wrap">
+        <ol class="rail">
+          <li class="done"><span class="n">1</span>Add homework<span class="st">Done</span></li>
+          <li class="now"><span class="n">2</span>Check cards<span class="st">Now</span></li>
+          <li><span class="n">3</span>Start together<span class="st">Next</span></li>
+        </ol>
+        <div class="cols">
+          <div>
+            <div class="eyebrow">Tonight · Class 4 EVS · 3 cards</div>
+            <h2 class="display" style="margin-top:6px">Check what your child will see</h2>
+            <p class="lede">Only these words reach the learner. Clues narrow the choice; they never say the answer.</p>
+            <div style="display:grid;gap:14px;margin-top:18px">
+              <div class="card ruled qcard">
+                <div class="qhead">Card 1 · EVS <span class="badge ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>Approved</span></div>
+                <div class="qtext">Why do green plants need sunlight?</div>
+                <div class="chips"><span class="chip">To make food</span><span class="chip">To stay warm</span><span class="chip">To drink water</span></div>
+                <div class="qfoot"><button class="ghost" style="padding:0 6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit card</button><span style="font-size:13.5px;color:var(--ink-2)">3 clues · last clue leaves 2 choices</span><span class="sp"></span><span class="toggle">Approved <span class="sw"></span></span></div>
+              </div>
+              <div class="card ruled qcard">
+                <div class="qhead">Card 2 · EVS <span class="badge draft">Edited · needs approval</span></div>
+                <div class="qtext">Name one thing we can do to save water at home.</div>
+                <div class="chips"><span class="chip">Use a bucket</span><span class="chip">Use a hose pipe</span><span class="chip">Wash the car daily</span></div>
+                <div class="qfoot"><button class="ghost" style="padding:0 6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit card</button><button class="ghost" style="padding:0 6px">Undo edit</button><span class="sp"></span><span class="toggle">Approve <span class="sw off"></span></span></div>
+              </div>
+            </div>
+          </div>
+          <aside class="card side">
+            <h3>Fix a card by voice</h3>
+            <p style="margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55">Click a field, press <b>Ctrl + Win</b>, and say the change. Wispr Flow types it in. The card goes back to "needs approval".</p>
+            <button class="btn tint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speak with Wispr Flow</button>
+            <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
+            <dl class="kv"><dt>Approved</dt><dd>1 of 3</dd><dt>Learner</dt><dd>Chiku · under 16</dd><dt>Speaks with</dt><dd>Our speech server</dd></dl>
+            <div class="note">Card 3 has no pictures yet. The learner can still speak or type.</div>
+          </aside>
+        </div>
+      </div>
+      <div class="sticky" style="justify-content:flex-end"><button class="btn" style="flex:0 0 auto">Back</button><button class="btn primary" style="flex:0 0 260px">Approve all and continue</button></div>
+    </div>
+  </div>
+
+  <!-- ================= Phone: parent step 1 ================= -->
+  <div>
+    <p class="frame-label">Parent · phone · step 1 "Add homework" (Hindi heading shown)</p>
+    <div class="frame phone">
+      <header class="hdr">
+        <div class="brand" style="font-size:20px"><svg viewBox="0 0 34 24"><ellipse cx="8" cy="17" rx="7" ry="4.5" fill="var(--act)"/><ellipse cx="21" cy="11" rx="6" ry="4" fill="var(--now)"/><ellipse cx="29" cy="5" rx="4.5" ry="3" fill="var(--line)"/></svg>Ek Kadam</div>
+        <div class="sp"></div>
+        <span class="pill" style="height:32px;padding:0 10px;font-size:13px"><span class="dot"></span>Chiku</span>
+        <button class="ghost" style="padding:0 8px" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </header>
+      <div class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Never gives the answer</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Voice not stored</span></div>
+      <div class="wrap">
+        <ol class="rail" style="font-size:13px">
+          <li class="now" style="padding:10px 6px"><span class="n">1</span>Add</li>
+          <li style="padding:10px 6px"><span class="n">2</span>Check</li>
+          <li style="padding:10px 6px"><span class="n">3</span>Start</li>
+        </ol>
+        <h2 class="display" style="margin-top:20px">आज का होमवर्क क्या है?</h2>
+        <p class="lede" style="font-size:15px">What's tonight's homework? Add it one of three ways.</p>
+        <div class="ways">
+          <div class="card way featured"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Photo of the diary</b><small>Leave the name out. We can hide the top strip.</small></span></div>
+          <div class="card way"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>Say it</b><small>Read the diary aloud with Wispr Flow</small></span></div>
+          <div class="card way"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/></svg></span><span><b>Paste text</b><small>From WhatsApp or the school app</small></span></div>
+        </div>
+        <div class="samples">No homework handy? Try <a>Class 4 EVS</a>·<a>Maths</a>·<a>NIOS Class 10</a></div>
+      </div>
+      <div class="sticky"><button class="btn primary">Make cards</button></div>
+    </div>
+  </div>
+
+  <!-- ================= Phone: learner (child) ================= -->
+  <div>
+    <p class="frame-label">Learner · under 16 · listening, Clue 1</p>
+    <div class="frame phone">
+      <div class="l-top"><div class="track"><span class="done"></span><span class="done"></span><span class="now"></span></div><button class="ghost" style="padding:0 8px">Comfort</button></div>
+      <div class="l-meta"><span>Question 3 of 3 · EVS</span><span>Now</span></div>
+      <div class="card ruled question">
+        <div class="q">Which animal gives us milk?</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn" style="min-height:44px;padding:0 14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Read to me</button>
+          <div class="clues"><span class="cur">Clue 1</span><span>2</span><span>3</span></div>
+        </div>
+      </div>
+      <div class="card answer">
+        <button class="btn primary speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>I'm done speaking</button>
+        <div class="waiting"><span class="bar"></span>Take your time. I am waiting.</div>
+        <div class="pics">
+          <div class="pic"><img src="../../web/static/assets/pictures/animal.svg" alt="">Cow</div>
+          <div class="pic"><img src="../../web/static/assets/pictures/bird.svg" alt="">Crow</div>
+          <div class="pic"><img src="../../web/static/assets/pictures/fish.svg" alt="">Fish</div>
+        </div>
+        <button class="btn" style="min-height:44px">Type instead</button>
+      </div>
+      <div class="l-foot"><button class="btn" style="min-height:44px">← Go back</button><button class="btn" style="min-height:44px">Break</button></div>
+    </div>
+  </div>
+
+  <!-- ================= Phone: learner 16+ ================= -->
+  <div>
+    <p class="frame-label">Learner · 16+ Independent · NIOS</p>
+    <div class="frame phone adult">
+      <div class="l-top"><div class="track"><span class="done"></span><span class="now"></span><span></span><span></span><span></span></div><button class="ghost" style="padding:0 8px">Settings</button></div>
+      <div class="l-meta"><span>Question 2 of 5 · NIOS Science</span><span>Now</span></div>
+      <div class="card ruled question">
+        <div class="q">Explain why a steel ship floats on water while a steel nail sinks.</div>
+        <div style="display:flex;gap:10px;align-items:center"><button class="btn" style="min-height:44px;padding:0 14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>Read aloud</button></div>
+      </div>
+      <div class="card answer">
+        <div class="composer">A ship is hollow, so it pushes away a lot of water…</div>
+        <button class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speak with Wispr Flow</button>
+        <div style="display:flex;gap:10px"><button class="btn" style="flex:1;min-height:44px">Need a clue?</button><button class="btn" style="flex:1;min-height:44px">Save answer</button></div>
+        <div class="options" style="margin-top:4px">
+          <div class="eyebrow">Clue 1 of 3 · pick the idea that fits</div>
+          <div class="opt"><b>A</b>Shape and the water it pushes away</div>
+          <div class="opt"><b>B</b>The colour of the paint</div>
+        </div>
+      </div>
+      <div class="l-foot"><button class="btn" style="min-height:44px">← Back to setup</button><button class="btn" style="min-height:44px">Break</button></div>
+    </div>
+  </div>
+</div>
+<script>
+const d = new URLSearchParams(location.search).get("d") || "a";
+document.documentElement.dataset.dir = d;
+document.getElementById(d === "a" ? "la" : "lb").classList.add("on");
+if (d === "b") {
+  document.getElementById("title").textContent = "Direction B · Neel & Linen";
+  document.getElementById("sub").textContent = "Cool linen, Plus Jakarta Sans + Hind headings, indigo-teal action, the stepping-stone rail as signature.";
+}
+</script>
+</body>
+</html>

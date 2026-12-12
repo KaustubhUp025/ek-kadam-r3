@@ -1,0 +1,69 @@
+{
+  "id": "class4-evs",
+  "title": "Class 4 EVS sample (plants, water, food)",
+  "cards": [
+    {
+      "card_id": "q1",
+      "subject": "EVS",
+      "question_literal": "Why do green plants need sunlight?",
+      "ncert_keywords": ["sunlight", "photosynthesis", "food", "chlorophyll", "leaves"],
+      "concept_rubric": {
+        "text": "Child mentions making food, growing, or photosynthesis (simple Hinglish is fine).",
+        "required": [["food", "khana", "bhojan", "photosynthesis", "grow", "growing", "bade", "खाना", "भोजन", "बड़े", "उगने"]]
+      },
+      "tap_choices": [
+        { "label": "To make food", "icon": "leaf" },
+        { "label": "To stay warm", "icon": "sun" },
+        { "label": "To drink water", "icon": "water" }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": ["green plants", "need", "sunlight"],
+        "rung_2_similar_example": "We need a gas flame to cook dal. A plant also needs something to do its kitchen work.",
+        "rung_3_narrow_choices": ["To make food", "To stay warm"]
+      },
+      "parent_approved": true
+    },
+    {
+      "card_id": "q2",
+      "subject": "EVS",
+      "question_literal": "Name one thing we can do to save water at home.",
+      "ncert_keywords": ["water", "tap", "bucket", "save", "leak"],
+      "concept_rubric": {
+        "text": "Any water-saving action: closing the tap, using a bucket, fixing a leak, reusing water.",
+        "required": [["tap", "nal", "band", "bucket", "balti", "leak", "reuse", "mug", "नल", "बंद", "बाल्टी"]]
+      },
+      "tap_choices": [
+        { "label": "Use a bucket", "icon": "water" },
+        { "label": "Use a hose pipe", "icon": "hose" },
+        { "label": "Wash the car daily", "icon": "car" }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": ["save water", "home"],
+        "rung_2_similar_example": "To save electricity, we switch off a fan when nobody is in the room. Think about water like that.",
+        "rung_3_narrow_choices": ["Use a bucket", "Use a hose pipe"]
+      },
+      "parent_approved": true
+    },
+    {
+      "card_id": "q3",
+      "subject": "EVS",
+      "question_literal": "Which animal gives us milk?",
+      "ncert_keywords": ["milk", "cow", "buffalo", "goat"],
+      "concept_rubric": {
+        "text": "Names a milk-giving animal.",
+        "required": [["cow", "gaay", "gai", "buffalo", "bhains", "goat", "bakri", "camel", "गाय", "भैंस", "बकरी"]]
+      },
+      "tap_choices": [
+        { "label": "Cow", "icon": "animal" },
+        { "label": "Crow", "icon": "bird" },
+        { "label": "Fish", "icon": "fish" }
+      ],
+      "scaffolding_ladder": {
+        "rung_1_highlights": ["animal", "milk"],
+        "rung_2_similar_example": "A hen gives us eggs. Now think of the animal for your glass of doodh.",
+        "rung_3_narrow_choices": ["Cow", "Crow"]
+      },
+      "parent_approved": true
+    }
+  ]
+}

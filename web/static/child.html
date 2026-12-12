@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ek Kadam</title>
+  <link rel="icon" href="/static/assets/art/logo.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#f8f6f1">
+  <link rel="apple-touch-icon" href="/static/assets/icons/apple-touch-180.png">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="learner">
+<main>
+  <div class="steps panel">
+    <b id="questionsLabel" data-i18n="child.questions">Questions</b>
+    <div class="track" id="track"></div>
+  </div>
+  <div class="row between">
+    <span><span id="stepLabel"></span> · <span id="subject"></span></span>
+    <div class="row toggles">
+      <details class="comfort">
+        <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4"/></svg><span data-i18n="child.comfort">Sound and comfort</span></summary>
+        <div class="row">
+          <button type="button" id="mute" aria-pressed="false" data-i18n="child.mute">Mute voice</button>
+          <button type="button" id="slower" aria-pressed="false" data-i18n="child.slower">Slower</button>
+          <button type="button" id="still" aria-pressed="false" data-i18n="child.still">Freeze motion</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <section class="panel question-card">
+    <h1 class="question" id="question"></h1>
+    <div class="row">
+      <button type="button" id="read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10ZM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span data-i18n="child.read">Read to me</span></button>
+      <button type="button" id="clue" class="tint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg><span id="clueLabel"></span></button>
+    </div>
+    <ol class="clue-steps" id="clueSteps" hidden><li></li><li></li><li></li></ol>
+    <p class="note anchor" id="hint" aria-live="polite" hidden></p>
+    <p class="note anchor" id="anchor" aria-live="polite" hidden></p>
+  </section>
+
+  <section class="panel" id="answering">
+    <div class="row">
+      <button type="button" class="primary mic speak" id="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i18n="child.start">Start speaking</span></button>
+      <button type="button" class="primary mic speak" id="done" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 7"/></svg><span class="two-line"><span data-i18n="child.done">I'm done</span><small data-i18n="child.listening">Listening… tap when you finish</small></span></button>
+      <button type="button" class="speak" id="pictures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4ZM4 16l5-5 4 4 3-3 4 4M15.5 9h.01"/></svg><span data-i18n="child.pictures">Pictures</span></button>
+      <button type="button" id="keep" hidden data-i18n="child.keep">That was my answer</button>
+      <button type="button" id="without" hidden data-i18n="child.without">Continue without Wispr</button>
+      <button type="button" class="speak" id="typeToggle" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3ZM7 11h.01M11 11h.01M15 11h.01M8 14h8"/></svg><span data-i18n="child.type">Type</span></button>
+    </div>
+    <div class="voicebar" id="voicebar" hidden aria-hidden="true"><span></span></div>
+    <p class="waiting" id="waiting" role="status" hidden data-i18n="child.waiting">Take your time. I am waiting.</p>
+    <p id="status" role="status"></p>
+    <p class="heard" id="heard" hidden></p>
+    <div class="choices" id="choices" hidden></div>
+    <div id="typing" hidden>
+      <label for="dictation" id="dictationLabel">Type the answer here</label>
+      <textarea id="dictation" rows="2"></textarea>
+    </div>
+    <p class="muted" id="engine"></p>
+  </section>
+
+  <section class="panel" id="captured" hidden>
+    <h2 data-i18n="child.saved">Your answer is saved ✓</h2>
+    <p class="question" id="answerText"></p>
+    <div class="row">
+      <button type="button" class="primary mic" id="next">Next question</button>
+      <button type="button" id="more" data-i18n="child.more">Add more</button>
+      <button type="button" id="again" data-i18n="child.again">Say it again</button>
+    </div>
+  </section>
+
+  <div class="row between">
+    <button type="button" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span data-i18n="child.back">Go back</span></button>
+    <button type="button" id="breakButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5ZM17 10h1a3 3 0 0 1 0 6h-1M8 3v3M12 3v3"/></svg><span id="breakLabel" data-i18n="child.break">Break</span></button>
+  </div>
+  <p><button type="button" class="grownups" id="grownups" data-i18n="child.grownups">Setup: press and hold 2 seconds</button></p>
+</main>
+
+<div class="overlay" id="break" role="dialog" aria-modal="true" aria-labelledby="breakTitle" hidden>
+  <img src="/static/assets/art/calm.svg" alt="">
+  <h1 id="breakTitle" data-i18n="child.breakTitle">Break time</h1>
+  <p data-i18n="child.breathe">Breathe. There is no hurry.</p>
+  <p><button type="button" class="primary mic" id="resume" data-i18n="child.ready">I'm ready</button></p>
+</div>
+
+<script src="/static/js/state.js"></script>
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/voice.js"></script>
+<script src="/static/js/vad.js"></script>
+<script src="/static/js/wispr.js"></script>
+<script src="/static/js/account.js"></script>
+<script src="/static/js/turn.js"></script>
+</body>
+</html>
