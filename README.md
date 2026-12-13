@@ -10,7 +10,8 @@ Built for the Scaler × Wispr Flow hackathon, "India Runs on Voice", theme: Incl
 | **Live build** | <https://ek-kadam-r3-7vp5fhpezq-el.a.run.app> (Cloud Run, Mumbai). Everything works without a key; the Google AI features need an access code |
 | **Narrated tour** | `/judge` on the live build or on your own copy: a simulated child, every verdict from the real rules engine |
 | **Round 2 demo video** | <https://youtu.be/8KCxfsvC1L4> (2 min 54 s; the earlier build) |
-| **Pitch deck** | [`docs/Ek-Kadam-pitch-deck.pdf`](docs/Ek-Kadam-pitch-deck.pdf) |
+| **Finale deck** | [`docs/Ek-Kadam-Finale.pptx`](docs/Ek-Kadam-Finale.pptx) (PowerPoint, with speaker notes) and [`docs/Ek-Kadam-Finale.pdf`](docs/Ek-Kadam-Finale.pdf) |
+| **Earlier pitch deck** | [`docs/Ek-Kadam-pitch-deck.pdf`](docs/Ek-Kadam-pitch-deck.pdf) |
 | **Run it yourself** | `UI=react docker compose up --build`, then <http://localhost:8080> (no keys needed) |
 
 ## The idea
