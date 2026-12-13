@@ -1,34 +1,76 @@
 # Ek Kadam (one step)
 
-A voice-first homework helper for autistic learners of any age doing Indian school homework.
-It helps a learner start, stay with and finish **their own** answer. It never supplies the answer.
+**An ASD-engineered cognitive workspace for dense study and homework.**
+Ek Kadam takes a page that feels like a wall (a textbook chapter, an RBI circular, a kinematics problem)
+and compiles it into one calm step at a time. The learner thinks aloud, in their own words, with Wispr Flow
+or by typing. The workspace never gives away the answer.
 
 Built for the Scaler × Wispr Flow hackathon, "India Runs on Voice", theme: Inclusive education.
 
 | | |
 |---|---|
 | **Live build** | <https://ek-kadam-r3-7vp5fhpezq-el.a.run.app> (Cloud Run, Mumbai). Everything works without a key; the Google AI features need an access code |
+| **Quick start: learners 16+** | <https://youtu.be/G57JUT75uIU>: study a page in your own words with Wispr Flow |
+| **Quick start: parents and teachers** | <https://youtu.be/_IF8kwPn-oE>: set up tonight's homework with Wispr Flow |
+| **Pitch** | <https://youtu.be/V_sK3iH2MAA> |
 | **Narrated tour** | `/judge` on the live build or on your own copy: a simulated child, every verdict from the real rules engine |
 | **Round 2 demo video** | <https://youtu.be/8KCxfsvC1L4> (2 min 54 s; the earlier build) |
 | **Finale deck** | [`docs/Ek-Kadam-Finale.pptx`](docs/Ek-Kadam-Finale.pptx) (PowerPoint, with speaker notes) and [`docs/Ek-Kadam-Finale.pdf`](docs/Ek-Kadam-Finale.pdf) |
 | **Earlier pitch deck** | [`docs/Ek-Kadam-pitch-deck.pdf`](docs/Ek-Kadam-pitch-deck.pdf) |
 | **Run it yourself** | `UI=react docker compose up --build`, then <http://localhost:8080> (no keys needed) |
 
+> The diagrams below are drawn by GitHub from the text in this file. Hover over one to zoom, pan or open it full screen.
+
 ## The idea
 
-Homework help tools hand over the answer, which defeats the point. Ek Kadam does the opposite:
-it keeps the learner in their own words and gives **one more small step** when they are stuck.
-It is built around how some autistic learners work: no timers, no red "wrong" marks, nothing that
-moves by itself, one question at a time, long pauses allowed, and a quiet break always one tap away.
+Most study tools hand over the answer, which defeats the point. A dense page has a second problem for many
+autistic learners: everything arrives at once. Ek Kadam works as a **cognitive workspace**. It compiles the
+page into a few small steps, shows one at a time, and keeps the learner's own words at the centre. When they
+are stuck it gives **one more small step**, never the answer.
 
-## What it does
+It is built around how some autistic learners work: no timers, no red "wrong" marks, nothing that moves by
+itself, one question at a time, long pauses allowed, and a quiet break always one tap away.
+
+```mermaid
+flowchart LR
+    A["A dense page<br/>text, photo or PDF"] --> B["Compile<br/>Gemini reads it, rules check it"]
+    B --> C["One small step<br/>on screen at a time"]
+    C --> D["The learner thinks aloud<br/>Wispr Flow or typing"]
+    D --> E{"Stuck?"}
+    E -- "yes" --> F["One more rung of help<br/>never the answer"]
+    F --> D
+    E -- "no" --> G["Their own words,<br/>kept and stitched"]
+    G --> H["Session sheet or draft<br/>and the notebook"]
+    D -. "too loud, need a break" .-> Q["Quiet break<br/>one tap away"]
+    Q -.-> C
+```
+
+## What the workspace does
 
 **Two tracks, chosen by who is learning**
+
+```mermaid
+flowchart TB
+    S(["Who is learning?"]) --> U["Under 16"]
+    S --> O["16 and over"]
+    subgraph Child["Under 16: a parent sets it up"]
+        U --> U1["Parent adds the homework<br/>and approves every card"]
+        U1 --> U2["Child answers one card at a time<br/>the app's own speech service, never Wispr Flow"]
+        U2 --> U3["Three hint rungs, picture choices"]
+        U3 --> U4["Session sheet for the parent"]
+    end
+    subgraph Adult["16 and over: the learner's own workspace"]
+        O --> O1["Learner pastes a page<br/>or uploads a photo or PDF"]
+        O1 --> O2["Compiled into 3 to 4 links<br/>the ideas in the page"]
+        O2 --> O3["Answer each link aloud with Wispr Flow<br/>clues, doubt box, starters"]
+        O3 --> O4["Your draft: their own words<br/>stitched across the links"]
+    end
+```
 
 | | Under 16 | 16 and over |
 |---|---|---|
 | Who sets it up | A parent adds the homework and approves every card | The learner pastes a page, or uploads a photo or PDF |
-| What the learner sees | Only approved cards, fixed replies, and their own words | Their own sheet: 3-4 "links" (ideas) made from the page |
+| What the learner sees | Only approved cards, fixed replies, and their own words | Their own sheet: 3-4 "links" (ideas) compiled from the page |
 | Voice | The app's own speech service, never Wispr Flow | Wispr Flow, the browser's speech service, or the app's own |
 | Help | Three hint rungs: highlight the key words, a similar everyday example, two choices | Clues, a "stuck on a word" doubt box, a starter for each answer |
 | Result | A session sheet for the parent | "Your draft": the learner's own words, stitched across links |
@@ -59,6 +101,20 @@ moves by itself, one question at a time, long pauses allowed, and a quiet break 
 - **Accessibility.** React Aria, 48 px touch targets for under-16 and 44 px otherwise, a 500 ms
   tap shield against motor double-taps, WCAG AA contrast, two themes (warm paper, calm slate).
 
+### The help ladder (under 16)
+
+```mermaid
+flowchart LR
+    Q["The question"] --> R1["Rung 1<br/>highlight the key words"]
+    R1 --> R2["Rung 2<br/>a similar everyday example"]
+    R2 --> R3["Rung 3<br/>two choices to pick from"]
+    R1 -. "an answer at any rung" .-> A["Answer captured<br/>in the child's own words"]
+    R2 -.-> A
+    R3 -.-> A
+```
+
+"Answer bata do" (tell me the answer) only ever moves one rung down this ladder.
+
 ## Quick start (no keys, no model downloads)
 
 ```bash
@@ -73,10 +129,34 @@ Then try:
 1. `/judge`: press **Play the narrated tour** (under two minutes, with sound).
 2. On `/`, load a sample, choose who will speak and start a session. Say or type "answer bata do":
    you get a hint, never the answer.
-3. Sign in with a family code, paste a paragraph on the 16+ side, and see it become links
+3. Sign in with a family code, paste a paragraph on the 16+ side, and see it compiled into links
    (needs the AI service; without it a rules fallback makes the links).
 
 ## How a turn is decided
+
+Every turn goes through plain rules, not a chatbot, so the same words always get the same response.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Listening
+    Listening --> Distress: too loud, I give up, self-harm words
+    Listening --> Help: asks for the answer
+    Listening --> Echo: repeats the question or a known phrase
+    Listening --> Drift: talk unrelated to the card
+    Listening --> Thinking: silence or fillers
+    Listening --> Captured: an attempt, right or not
+    Distress --> QuietCard: break, stop or keep going
+    Help --> NextRung: one more rung of hints
+    Echo --> Pictures: picture choices, or a break
+    Drift --> Pointer: a quiet pointer back
+    Thinking --> Listening: nothing changes
+    NextRung --> Listening
+    Pictures --> Listening
+    Pointer --> Listening
+    QuietCard --> Listening
+    Captured --> [*]
+```
 
 | State | When | What the learner sees |
 |---|---|---|
@@ -96,19 +176,28 @@ school diary) and is hidden on the learner screen. At 16+ (or with permission, a
 confirmation) the learner can answer with Wispr Flow. In Wispr answer mode press Ctrl + Win + Space
 to start and again to finish. On Android, tap the Wispr bubble.
 
+```mermaid
+flowchart LR
+    W(["Who is speaking?"]) --> K["A child under 16"]
+    W --> G["16+, or a grown-up<br/>after a ticked confirmation"]
+    K --> K1["The app's own speech service<br/>audio not saved"]
+    K --> K2["Wispr Flow hidden<br/>on the learner screen"]
+    G --> G1["Wispr Flow<br/>Ctrl + Win + Space, or the Android bubble"]
+    G --> G2["The browser's speech service<br/>or typing"]
+```
+
 ## Architecture
 
+```mermaid
+flowchart TB
+    B["Browser<br/>React + TypeScript + React Aria, built by Vite<br/>Wispr Flow types into the page"] --> W["web/: FastAPI on Cloud Run<br/>rules engine, cards, sheets, accounts, safety"]
+    W --> F[("Firestore<br/>family accounts and sheets")]
+    W --> G["Vertex AI Gemini<br/>page reading, 16+ links, smart check,<br/>doubts, voice clips"]
+    W -. "optional, off unless BRAIN_URL is set" .-> R["brain/: GPU service<br/>faster-whisper large-v3-turbo<br/>+ Qwen 2.5 VL"]
+    W --> L["Leak guard on AI output<br/>PII scrub on stored text"]
 ```
-Browser (React + TypeScript + React Aria, built by Vite)
-   |
-   v
-web/   FastAPI service (Cloud Run)  ---- rules engine, cards, sheets, accounts, safety
-   |         |        |
-   |         |        +-- Firestore: family accounts and sheets (ACCOUNTS=firestore; memory for local runs)
-   |         +----------- Vertex AI Gemini: page reading, 16+ links, smart check, doubts, voice clips
-   v
-brain/  optional GPU service: faster-whisper large-v3-turbo (+ Qwen 2.5 VL); off unless BRAIN_URL is set
-```
+
+For local runs `ACCOUNTS=memory` replaces Firestore.
 
 | Path | What is in it |
 |---|---|
